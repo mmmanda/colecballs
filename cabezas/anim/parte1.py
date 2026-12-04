@@ -931,6 +931,228 @@ def b_sound(au, t0):
 SCENES.append(Scene('borrado', 26.4, b_draw, b_sound, B_LINES))
 
 
+# ====================================================================== 7. EL TSUNAMI ROJO
+T_LINES = [
+    (8.0, 10.4, 'OR', '¡Maldita cosa! ¡Abrite!'),
+    (11.6, 13.6, 'OR', 'Ay no. Esto no es bue…'),
+]
+WALL_X = 9000.0
+T_OR_X = WALL_X - 170
+
+
+def red_wave(cr, fx, t, alpha=1.0):
+    """Ola roja en pantalla: todo lo que queda a la izquierda de fx (borde frontal) es ola."""
+    if fx <= -300:
+        return
+    cr.save()
+    pts = []
+    for i in range(41):
+        y = -40 + i * (H + 80) / 40
+        k = y / H
+        bulge = 140 * math.sin(math.pi * clamp(k, 0, 1)) + 30 * math.sin(y * 0.02 + t * 6)
+        crest = -160 * math.exp(-((k - 0.12) / 0.09) ** 2)
+        pts.append((fx + bulge + crest, y))
+    cr.move_to(-400, -40)
+    for p in pts:
+        cr.line_to(*p)
+    cr.line_to(-400, H + 40)
+    cr.close_path()
+    g = cairo.LinearGradient(fx - 900, 0, fx + 150, 0)
+    g.add_color_stop_rgba(0, 0.45, 0.0, 0.05, alpha)
+    g.add_color_stop_rgba(0.8, 0.85, 0.05, 0.12, alpha)
+    g.add_color_stop_rgba(1, 1.0, 0.35, 0.4, alpha)
+    cr.set_source(g)
+    cr.fill()
+    # espuma
+    rr = random.Random(int(t * 10))
+    for (px, py) in pts[1:-1]:
+        for j in range(2):
+            circle(cr, px + rr.uniform(-25, 20), py + rr.uniform(-20, 20), rr.uniform(10, 30))
+            cr.set_source_rgba(1, 0.75, 0.78, 0.8 * alpha)
+            cr.fill()
+    # vetas
+    cr.set_line_width(6)
+    cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(14):
+        y = (i * 97 + t * 400) % (H + 200) - 100
+        x0 = fx - 250 - (i * 53) % 500
+        cr.move_to(x0, y)
+        cr.line_to(x0 - 260, y + 40)
+        cr.set_source_rgba(1, 0.5, 0.55, 0.35 * alpha)
+        cr.stroke()
+    cr.restore()
+
+
+def mystery_wall(cr, t):
+    x0 = WALL_X
+    cr.rectangle(x0, -2400, 4000, 2400)
+    g = cairo.LinearGradient(x0, 0, x0 + 600, 0)
+    g.add_color_stop_rgb(0, 0.2, 0.17, 0.28)
+    g.add_color_stop_rgb(1, 0.12, 0.1, 0.18)
+    cr.set_source(g)
+    cr.fill()
+    cr.set_line_width(4)
+    cr.set_source_rgba(0.05, 0.04, 0.08, 0.7)
+    for row in range(16):
+        y = -row * 150
+        cr.move_to(x0, y)
+        cr.line_to(x0 + 4000, y)
+        off = 120 if row % 2 else 0
+        for c in range(14):
+            cr.move_to(x0 + off + c * 240, y)
+            cr.line_to(x0 + off + c * 240, y - 150)
+    cr.stroke()
+    cr.rectangle(x0 - 8, -2400, 16, 2400)
+    setc(cr, INK)
+    cr.fill()
+    # puerta sellada con runas
+    cr.save()
+    door(cr, x0 + 160, 0, 300, 520, hexc('2b2440'), None, alpha=1.0, dark=hexc('2b2440'))
+    for i in range(6):
+        a = -math.pi + i * math.pi / 5
+        rx = x0 + 310 + math.cos(a) * 110
+        ry = -330 + math.sin(a) * 110
+        glow = 0.4 + 0.4 * math.sin(t * 3 + i)
+        star(cr, rx, ry, 18, a, 0.4 + 0.5 * glow, hexc('b48cff'))
+    cr.restore()
+
+
+def t_draw(cr, t):
+    if t < 4.6:
+        # la gema se vuelve estrella
+        cam = cam_kf(t, [(0, (PORTAL[0], PORTAL[1] + 40, 1.6)), (4.6, (PORTAL[0], PORTAL[1] + 20, 2.0))],
+                     shake_amt=4 + 10 * seg(t, 0.3, 4.4))
+        head_world(cr, t, cam)
+        cr.save()
+        cam.apply(cr)
+        gx, gy = PORTAL
+        k = seg(t, 2.5, 4.0)
+        if k <= 0:
+            tremble = shake(t, 4 + 8 * seg(t, 0.3, 2.5), 60)
+            gem(cr, gx + tremble[0], gy + tremble[1], 50, 'red', t=t * 3)
+            # grietas de luz
+            for i in range(int(seg(t, 0.8, 2.5) * 8)):
+                a = i * 0.8
+                cr.move_to(gx, gy)
+                cr.line_to(gx + math.cos(a) * 90, gy + math.sin(a) * 90)
+            cr.set_line_width(4)
+            cr.set_source_rgba(1, 0.9, 0.9, 0.8)
+            cr.stroke()
+        else:
+            star(cr, gx, gy, 50 + 160 * ease_out_back(k), t * (2 + 6 * k), 1.0, GEM_R)
+            star(cr, gx, gy, (50 + 160 * ease_out_back(k)) * 0.45, -t * 4, 0.9, hexc('ffb0b8'))
+        cr.restore()
+        red_light(cr, cam, gx, gy, 0.6 + 0.8 * seg(t, 0.3, 4.4), 600)
+        fl = seg(t, 4.0, 4.6)
+        if fl > 0:
+            cr.set_source_rgba(1, 0.85, 0.88, fl)
+            cr.paint()
+        vignette(cr, 0.6)
+        fade(cr, 1 - seg(t, 0, 0.3), (0, 0, 0))
+        return
+    if t < 7.5:
+        # la ola barre el mundo
+        cam = cam_kf(t, [(4.6, (PORTAL[0] + 400, -400.0, 0.55)), (7.5, (PORTAL[0] + 700, -400.0, 0.52))], shake_amt=12)
+        head_world(cr, t, cam)
+        cr.save()
+        cam.apply(cr)
+        # Matheo, medio borrado, a punto de ser alcanzado
+        mx = BX_M
+        eroded(cr, lambda c: matheo_head(c, mx, -M_R, M_R, 'scared', 'scream', (-1.0, 0.0), bumped=True),
+               HOLES_M, 0.6, t)
+        cr.restore()
+        # onda expansiva
+        sx, sy = cam.to_screen(*PORTAL)
+        k = seg(t, 4.6, 5.6)
+        if k < 1:
+            circle(cr, sx, sy, 50 + k * 1600)
+            cr.set_line_width(40 * (1 - k) + 4)
+            cr.set_source_rgba(1, 0.7, 0.75, 1 - k)
+            cr.stroke()
+        fx = lerp(-200, W + 600, ease(seg(t, 4.9, 7.4)))
+        red_wave(cr, fx, t)
+        vignette(cr, 0.55)
+        fl = 1 - seg(t, 4.6, 5.0)
+        if fl > 0:
+            cr.set_source_rgba(1, 0.85, 0.88, fl)
+            cr.paint()
+        return
+    # OR en la pared misteriosa
+    cam = cam_kf(t, [(7.5, (T_OR_X + 120, -260.0, 1.0)), (10.6, (T_OR_X + 60, -200.0, 1.3)), (13.6, (T_OR_X, -170.0, 1.55))],
+                 shake_amt=(6 if 8.0 < t < 10.4 and (t * 1.67) % 1 < 0.2 else 0) + (10 * seg(t, 12.0, 14.6)))
+    head_world(cr, t, cam)
+    cr.save()
+    cam.apply(cr)
+    mystery_wall(cr, t)
+    op = talk(t, T_LINES, 'OR')
+    look = (1.0, -0.2)
+    mth = 'flat'
+    anger = 0.0
+    hand = (T_OR_X + 170, -150)
+    if 8.0 <= t < 10.5:
+        ph = ((t - 8.0) / 0.6) % 1.0
+        hand = (T_OR_X + 160 + 40 * math.sin(ph * math.pi), -150 - 30 * math.sin(ph * math.pi))
+        anger = 0.55
+    if t >= 10.6:
+        look = keyframes(t, [(10.6, (1.0, -0.2)), (11.0, (-1.0, 0.0))])
+        hand = (T_OR_X + 140, -60)
+        mth = 'o'
+    if t >= 13.2:
+        mth = 'scream'
+    if op is not None and t < 13.2:
+        mth = 'talk'
+    ground_shadow(cr, T_OR_X, 2, OR_R, 0.45)
+    or_head(cr, T_OR_X, -OR_R, OR_R, mth, look, glow=0.8, arm=hand, anger=anger,
+            open_amt=op if op is not None else 1.0)
+    cr.restore()
+    if 10.9 <= t < 12.0:
+        sx, sy = cam.to_screen(T_OR_X - OR_R * 0.8, -OR_R * 2.25)
+        bubble(cr, sx, sy, 50, '!', seg(t, 10.9, 11.05) * (1 - seg(t, 11.8, 12.0)))
+    # luz de la ola que se acerca
+    rl = seg(t, 10.4, 13.6)
+    if rl > 0:
+        g = cairo.LinearGradient(0, 0, W, 0)
+        g.add_color_stop_rgba(0, 1, 0.1, 0.15, 0.6 * rl)
+        g.add_color_stop_rgba(0.7, 1, 0.1, 0.15, 0.0)
+        cr.rectangle(0, 0, W, H)
+        cr.set_source(g)
+        cr.fill()
+    fx = lerp(-300, W + 500, ease(seg(t, 13.4, 14.6)))
+    red_wave(cr, fx, t)
+    vignette(cr, 0.55)
+    if t >= 14.6:
+        pul = 0.06 * math.sin(t * 5)
+        cr.set_source_rgb(0.82 + pul, 0.05, 0.1)
+        cr.paint()
+    if t >= 15.5:
+        fade(cr, seg(t, 15.5, 16.0), (0.82, 0.05, 0.1))
+
+
+def t_sound(au, t0):
+    for b in np.arange(0.3, 2.5, 0.09):
+        au.blip(t0 + b, 200 + random.random() * 900, 0.05 + 0.05 * (b / 2.5))
+    au.rumble(t0 + 0.3, 4.3, 0.3, 2.0)
+    au.tension(t0 + 1.5, 3.0, 300, 0.2)
+    au.bell(t0 + 2.5, 1318, 0.2, 1.5)
+    au.sparkle(t0 + 2.5, 1.5, 0.08, 11)
+    au.hit(t0 + 4.0, 0.45, 49)
+    au.whoosh(t0 + 4.0, 0.6, 5000, 500, 0.4)
+    au.roar(t0 + 4.6, 3.0, 0.55)
+    # pared
+    au.drone(t0 + 7.5, 7.0, 0.1)
+    for b in (8.2, 8.8, 9.4, 10.0):
+        au.thud(t0 + b, 0.55)
+    au.blip(t0 + 10.9, 1300, 0.2)
+    au.hit(t0 + 11.0, 0.25, 65)
+    au.roar(t0 + 10.6, 4.0, 0.5)
+    au.whoosh(t0 + 13.4, 1.2, 300, 3000, 0.5)
+    au.hit(t0 + 14.6, 0.5, 41)
+    au.rumble(t0 + 14.6, 1.4, 0.4, 0.05)
+
+
+SCENES.append(Scene('tsunami', 16.0, t_draw, t_sound, T_LINES))
+
+
 # ====================================================================== main
 def main():
     args = sys.argv[1:]
