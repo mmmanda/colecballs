@@ -13,12 +13,12 @@ Referencia visual: `referencias_originales.png`. Entre corchetes, el minuto del 
 ## OR (Ojos Rojos), luego Exe
 - **OR [0:32]:** cabeza blanca igual a Matheo, pero con **ojos rojos puntiagudos** (dos triángulos que forman una especie de moño o ceño). Tiene marcas rojas que bajan por la cara, como grietas o lágrimas, y la boca roja torcida. Es el único que muestra un **brazo blanco**, con el que sostiene la gema verde.
 - **Exe transformado [3:00]:** esfera completamente **roja**, con ojos negros furiosos inclinados y boca abierta rojo oscuro.
-- **Exe invisible en el mundo humano [4:22]:** paleta apagada, **rosa salmón** con contorno bordó. Ojo **gris** cuadrado y boca oscura. Arriba tiene un **gancho o antena enrulada**.
-- **Exe visible [4:32]:** el mismo diseño con antena, pero rojo intenso. El ojo sigue gris.
+- **Exe invisible en el mundo humano [4:22]:** paleta apagada, **rosa salmón** con contorno bordó. Ojo **gris** cuadrado y boca oscura. Arriba se ve su **mano** en pose de romper el cristal de la cápsula (como OR, tiene mano).
+- **Exe visible [4:32]:** el mismo diseño, pero rojo intenso, con la mano levantada. El ojo sigue gris.
 
 ## La Señora / Abuela
 - **Humana [1:16]:** piel clara, poco pelo, boca roja abierta (gritando «¡Matheo!»). **Camisa blanca con flores rojas** y pantalón negro.
-- **Cabeza, llegada [1:22]:** esfera color piel. **Pelo negro** abultado arriba (dos bollos), **anteojos o antifaz negro** con ojos marrones, nariz en forma de «T» y boca roja torcida.
+- **Cabeza, llegada [1:22]:** esfera color piel. **Pelo negro** abultado arriba (dos bollos), ojos marrones con un **contorno negro grueso** y **anteojos de señora**, nariz en forma de «T» y boca roja torcida.
 - **Cabeza con ropa azul y marrón [1:34]:** la misma cara. La parte de abajo de la esfera es una banda **azul** (la camisa, que la boca atraviesa) y, debajo, una banda **marrón** (el pantalón).
 - **Borrándose [2:02]:** solo flotan un ojo negro con un punto blanco y la boca roja.
 
@@ -34,7 +34,7 @@ Taxi amarillo redondeado con ruedas grises. Por las ventanillas se ven cabezas c
 
 ## El Agente
 - **Atrapando a Matheo [4:08]:** silueta **toda negra** con algo parecido a un sombrero o capucha en punta, detrás de Matheo (que está con los ojos cerrados y la boca roja abierta).
-- **En la puerta del Área 51 [4:44]:** figura negra de palitos con una **cabeza cuadrada gris** (¿casco o pantalla?), junto a una puerta marrón con una **«D»**. Del techo cuelga la **esponja** amarilla y verde a cuadros.
+- **En la puerta del Área 51 [4:44]:** figura negra de palitos con un **casco** gris cuadrado, junto a una puerta marrón con una **«D»**. Del techo cuelga la **esponja** amarilla y verde a cuadros.
 
 ## Objetos
 - **Gema verde [0:32]:** forma irregular verde brillante.
