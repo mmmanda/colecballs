@@ -501,7 +501,8 @@ def render_frame(t):
 SR = 44100
 
 
-def make_audio(path):
+def build_audio():
+    """Devuelve (L, R) en float, sin normalizar."""
     n = int(DUR * SR)
     L = np.zeros(n)
     R = np.zeros(n)
@@ -658,6 +659,13 @@ def make_audio(path):
         thump(b, 0.6)
     bell(41.0, 784, 0.1, 1.5)
 
+    return L, R
+
+
+def make_audio(path):
+    L, R = build_audio()
+    n = len(L)
+    tt = np.arange(n) / SR
     # mezcla final
     st = np.stack([L, R], 1)
     st /= max(1.0, np.abs(st).max() / 0.9)

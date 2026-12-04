@@ -519,7 +519,7 @@ def matheo_head(cr, x, y, r, eye='normal', mth='sad', look=(0, 0), anger=0.0, bl
 
 
 def or_head(cr, x, y, r, mth='smirk', look=(0, 0), alpha=1.0, glow=0.5, sx=1.0, sy=1.0,
-            arm=None, open_amt=1.0):
+            arm=None, open_amt=1.0, anger=0.0):
     """OR (Ojos Rojos). arm=(hx,hy) posición de la mano, o None."""
     if arm is not None:
         side = 1 if arm[0] >= x else -1
@@ -529,6 +529,7 @@ def or_head(cr, x, y, r, mth='smirk', look=(0, 0), alpha=1.0, glow=0.5, sx=1.0, 
     cr.translate(x, y)
     cr.scale(sx, sy)
     cr.translate(-x, -y)
+    anger_overlay(cr, x, y, r, anger)
     eyes_exe(cr, x, y, r, look, alpha, color=RED, glint=INK, outline=True)
     mouth(cr, x, y, r, mth, look, alpha, open_amt)
     cr.restore()
