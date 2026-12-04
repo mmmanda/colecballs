@@ -12,17 +12,20 @@ Estas reglas no se explican todas en pantalla. Sirven para que todo sea coherent
 
 | Elemento | Regla |
 |---|---|
-| **El Mundo de las Cabezas** | Quien entra se convierte en una esfera con ojos y boca. Los humanos que llegan desde fuera conservan su color de piel; Matheo, que llegó «partido» por la rabia, queda blanco. |
+| **El Mundo de las Cabezas** | Quien entra se convierte en una esfera con ojos y boca. Los humanos que llegan por un portal conservan su color de piel. |
+| **Por qué Matheo es blanco** | Matheo es el único **completamente blanco** (blanco de verdad, no color piel). No llegó por un portal: lo arrancó su propia rabia, y esa rabia se quedó separada (ver Exe). Llegó «incompleto», sin su color. Lo sigue siendo en los dos mundos. |
 | **La rabia de Matheo** | Cuando se enoja, se pone rojo. En el prólogo, su enojo es tan fuerte que lo arranca del mundo humano. |
-| **Exe** | Es la rabia de Matheo que quedó separada al cruzar: una copia exacta con ojos rojos y puntiagudos. Quiere un cuerpo propio y salir al mundo humano. Allí es **invisible** (se ve grisáceo y apagado) salvo que se concentre. |
+| **Exe** | Es la rabia de Matheo que quedó separada al cruzar: una copia exacta con ojos rojos y puntiagudos. Quiere un cuerpo propio y salir al mundo humano. **Puede volverse invisible cuando quiere, en cualquier mundo** (en pantalla se ve grisáceo y apagado). Para usar su poder de abrir puertas dimensionales tiene que hacerse visible y concentrarse. |
 | **La Gema Verde** | Exe cree que es la salida, pero es solo una cáscara. Dentro está la de verdad. |
 | **La Gema Roja** | Abre portales entre mundos, pero es inestable. Los portales «arrastran» gente y, al final, la gema estalla en una ola roja (el «tsunami»). |
 | **El Laberinto** | La zona morada entre los dos mundos. Está lleno de puertas, y cada código es una dirección del mundo humano. **62 P20** = calle 62, puerta 20: la casa de Matheo. |
-| **El Portero** | Humano vestido de negro, con ojos de «!» y boca triste. Vigila las puertas del Laberinto. Su pregunta de siempre: «¿Cuál es la tuya?» (es decir, «¿cuál es tu puerta?»). |
-| **Tomi** *(propuesta)* | El nene que le pide el celular a Matheo en el prólogo es **su primo**. Se queda con el celular y lo vemos en un taxi rumbo a… el Área 51. Así se prepara su regreso como alien en la Parte 2. |
+| **Tomi** *(propuesta)* | El nene que le pide el celular a Matheo en el prólogo es **su primo**. Se queda con el celular y, arrepentido, toma un taxi para devolvérselo en su casa. La ola roja lo arrastra desde el taxi al Laberinto, donde queda atrapado (ropa negra, ojos de «!», boca triste). Es el conocido que Matheo encuentra entre las puertas. Se queda atrás, lo que prepara su regreso como alien en la Parte 2. |
+| **El Agente** | Hombre de negro. Atrapa a Matheo en su casa y después vigila la sala de la cápsula en el Área 51: es la misma persona. |
 
 ### Nombres
 Mientras no se revelan, los subtítulos usan **???** (Matheo), **OR** (Ojos Rojos, luego Exe) y **Señora** (luego la Abuela).
+
+*Nota: en el original, quien estaba entre las puertas era la madre de Matheo. Aquí pasa a ser Tomi.*
 
 ---
 
@@ -121,11 +124,11 @@ Zona morada, llena de puertas. Matheo aparece de nuevo blanco y entero.
 
 > **MATHEO:** ¿Dónde… estoy?
 
-Corte breve al mundo humano: un taxi. Atrás va TOMI, feliz, jugando con el celular de Matheo.
+Corte breve al mundo humano, un rato antes: un taxi. Atrás va TOMI, feliz, con el celular de Matheo en la mano.
 
-> **TOMI:** ¡Por la izquierda, señor!
+> **TOMI:** ¡Por la izquierda, señor! Calle 62…
 
-*(Pista: el taxi pasa junto a un cartel que dice «ÁREA 51: 12 km».)*
+Por la ventanilla se ve un resplandor rojo que se acerca. *Corte.*
 
 ### ESCENA 9: NACE EXE *(3:13–3:25)*
 OR cae en picada al Laberinto.
@@ -137,21 +140,26 @@ Al tocar el suelo, su cuerpo se vuelve **rojo** y sus ojos **completamente negro
 > **OR:** Ya no soy un pedazo de nadie… ¡ES MOMENTO… DEL EXE!
 
 ### ESCENA 10: «¿CUÁL ES LA TUYA?» *(3:25–3:52)*
-Matheo encuentra a EL PORTERO: humano de negro, ojos de «!» y boca triste.
+Entre las puertas, Matheo encuentra a TOMI: sigue siendo humano, pero está todo de negro, con ojos de «!» y boca triste. Tiene el celular de Matheo en la mano.
 
-> **PORTERO:** Otro más… Bienvenido al Laberinto.
-> **MATHEO:** ¿Laberinto? ¿Qué es esto?
-> **PORTERO:** Cada puerta lleva a algún lugar de tu mundo. Así que decime… ¿cuál es la tuya?
+> **TOMI:** ¿Matheo? ¿Sos vos? ¿Qué es esto?
+> **MATHEO:** ¡¿Tomi?! No sé… Hay puertas por todos lados. *(señala detrás de él)* Y detrás mío, más.
+> **TOMI:** Yo iba en el taxi a devolverte el celu y… ¡pum! Aparecí acá.
+> **MATHEO:** Bueno, lo único que importa: ¿por cuál entraste vos? ¿Cuál es la tuya?
+> **TOMI** *(señala)*: Esta.
 
-Detrás de él, una puerta: **62 P20**.
+La puerta dice **62 P20**.
 
-> **MATHEO:** ¡62… P20! ¡Esa es mi casa!
-> **PORTERO:** Entonces, esa.
+> **MATHEO:** ¡62 P20! ¡Esa es mi casa!
 > **MATHEO** *(salta)*: ¡Abu, aguantá! ¡Voy a buscar ayuda!
 
-*(Sustituye a «¡Al agua pato!».)* Entra. Exe, escondido detrás de otra puerta, se cuela detrás de él.
+*(Sustituye a «¡Al agua pato!».)* Matheo entra; sigue siendo una cabeza blanca. Exe, invisible, pasa rozando a Tomi y se cuela detrás.
 
 > **EXE:** ¡Por fin!
+
+La puerta se cierra de golpe en la cara de Tomi.
+
+> **TOMI:** ¡Eh! ¡ESPÉRENME!
 
 ### ESCENA 11: EN CASA *(3:52–4:10)*
 El cuarto de Matheo. Sale por el placard.
@@ -162,34 +170,34 @@ El cuarto de Matheo. Sale por el placard.
 > *(Mira alrededor. Silencio.)*
 > **MATHEO:** Bueno… al menos no me vio nadie.
 
-Detrás de él, desde la ventana, salta un AGENTE vestido completamente de negro.
+Detrás de él, desde la ventana, salta el AGENTE, vestido completamente de negro.
 
 > **AGENTE:** ¡Ven aquí, criatura!
 
 ### ESCENA 12: ÁREA 51 *(4:10–4:28)*
 Exterior: una base en el desierto, de noche. Cartel: **ÁREA 51**. Una puerta con el símbolo ⚠️.
-Dentro, dos agentes llevan a Matheo desmayado y lo meten en una **cápsula de líquido verde**. Matheo intenta abrir un ojo: se le pone rojo e irritado. Lo cierra fuerte.
+Dentro, el Agente lleva a Matheo desmayado y lo mete en una **cápsula de líquido verde**. Matheo intenta abrir un ojo: se le pone rojo e irritado. Lo cierra fuerte.
 
 ### ESCENA 13: LA PUERTA «D» *(4:28–4:52)*
-Exe, en el mundo humano: gris, apagado, **invisible**. Pasa delante de un guardia sin que lo vea. Rompe la cápsula. Matheo cae al suelo, tosiendo.
+Exe, **invisible** (gris y apagado), pasa por delante del Agente, que hace guardia en la puerta, sin que lo vea. Rompe la cápsula. Matheo cae al suelo, tosiendo.
 
 > **MATHEO:** Gra… ¿Gracias? ¿Quién está ahí?
 
-Exe recupera su color de golpe. Matheo se queda boquiabierto.
+Exe se hace visible de golpe y recupera su color. Matheo se queda boquiabierto.
 
 > **EXE:** No me agradezcas. Te necesito entero… por ahora.
 
 Exe cierra los ojos y hace fuerza con un quejido largo. En la pared aparece una puerta con una **D**. Exe empuja a Matheo adentro y lo sigue.
 
-### ESCENA 14: EL GUARDIA *(4:52–5:10)*
-Fuera de la sala, un GUARDIA ve un charco verde que sale por debajo de la puerta. Sin dejar el café, tira de una cuerda: baja una esponja del techo, absorbe el charco y vuelve a subir.
+### ESCENA 14: EL AGENTE *(4:52–5:10)*
+Fuera de la sala, el AGENTE, ahora de guardia con un café, ve un charco verde que sale por debajo de la puerta. Sin dejar el café, tira de una cuerda: baja una esponja del techo, absorbe el charco y vuelve a subir.
 
 Entra. Ve la cápsula rota… y una puerta con una «D» que antes no estaba.
 
-> **GUARDIA:** ¿Y esto?… *(sorbe el café)* Bueno. Voy a entrar.
+> **AGENTE:** ¿Y esto?… *(sorbe el café)* Bueno. Voy a entrar.
 
 ### ESCENA 15: CIERRE *(5:10–5:18)*
-Negro. **CONTINUARÁ…** Debajo: *¿Dónde está la Abuela? ¿Qué quiere Exe? ¿Y qué hace Tomi yendo al Área 51?*
+Negro. **CONTINUARÁ…** Debajo: *¿Dónde está la Abuela? ¿Qué quiere Exe? ¿Y qué será de Tomi, atrapado en el Laberinto?*
 
 ---
 
@@ -197,9 +205,12 @@ Negro. **CONTINUARÁ…** Debajo: *¿Dónde está la Abuela? ¿Qué quiere Exe? 
 
 1. **El prólogo del 12/9 pasa al principio:** ahora explica por qué Matheo está en el Mundo de las Cabezas (su enojo lo «arrancó»).
 2. **Exe tiene un origen:** es la rabia de Matheo separada. Por eso son iguales y por eso Matheo se pone rojo al enojarse.
-3. **«¿Cuál es la tuya?» tiene sentido:** el Portero pregunta cuál es la puerta de Matheo.
-4. **«62 P20»** es la dirección de su casa (calle 62, puerta 20).
-5. **El nene del celular es Tomi, el primo.** Su viaje en taxi al Área 51 prepara que vuelva como alien.
-6. **La reacción a la Abuela** ahora es triste de verdad, y su desaparición queda como el gran misterio de la temporada.
-7. **«¡Al agua pato!»** queda reemplazado. **«Ya sabes qué pasa?»** pasa a «¿No ves lo que te está pasando?». **«Gracias… aquí no es… Eh, ¿dónde está?»** pasa a «Gra… ¿Gracias? ¿Quién está ahí?».
-8. **Exe libera a Matheo por un motivo propio** («Te necesito entero… por ahora»), lo que deja una intriga para la Parte 2.
+3. **La figura de las puertas** (en el original, la madre de Matheo) pasa a ser **Tomi**, que quedó atrapado después de ir en taxi. «¿Cuál es la tuya?» significa «¿por qué puerta entraste?».
+4. **«62 P20»** es la dirección de la casa de Matheo (calle 62, puerta 20), adonde iba el taxi de Tomi.
+5. **El nene del celular es Tomi, el primo.** Queda atrapado en el Laberinto, lo que prepara que vuelva como alien en la Parte 2.
+6. **Matheo no cambia a color piel** al cruzar: es blanco puro en los dos mundos.
+7. **El guardia del Área 51 es el mismo Agente** que lo atrapó.
+8. **Exe puede ser invisible cuando quiere,** en los dos mundos. Se hace visible para concentrarse y abrir la puerta dimensional.
+9. **La reacción a la Abuela** ahora es triste de verdad, y su desaparición queda como el gran misterio de la temporada.
+10. **«¡Al agua pato!»** queda reemplazado. **«Ya sabes qué pasa?»** pasa a «¿No ves lo que te está pasando?». **«Gracias… aquí no es… Eh, ¿dónde está?»** pasa a «Gra… ¿Gracias? ¿Quién está ahí?».
+11. **Exe libera a Matheo por un motivo propio** («Te necesito entero… por ahora»), lo que deja una intriga para la Parte 2.
