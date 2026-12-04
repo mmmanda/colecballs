@@ -170,45 +170,53 @@ card('LA ABUELA', '«Abu» · la abuela de Matheo', ['r10.png', 'r11.png', 'r12.
      [('Piel', SKIN), ('Pelo', HAIR), ('Ojos', EYE_BROWN), ('Camisa', BLUE), ('Pantalón', BROWN)])
 
 
-# ------------------------------------------------------------------ TOMI
+# ------------------------------------------------------------------ TOMI y RAMIRO
 def d_tomi(cr):
-    tomi_human(cr, 620, 800, 430, face=face_tomi('normal', 'smile'), arm_r=(0.6,), phone=True, facing=1)
-    label(cr, 'Prólogo (con el celu)', 620, 840)
-    tomi_human(cr, 1000, 800, 430, face=face_tomi('bang', 'sad'), arm_l=(0.3,), arm_r=(1.4,), facing=-1)
-    label(cr, 'En el Laberinto', 1000, 840)
+    tomi_human(cr, 560, 800, 400, face=face_tomi('normal', 'smile'), arm_r=(0.6,), phone=True, facing=1)
+    label(cr, 'Tomi (prólogo)', 560, 840)
+    tomi_human(cr, 820, 800, 400, face=face_tomi('happy', 'open'), arm_r=(2.6,), arm_l=(0.3,), facing=1)
+    label(cr, '«¡Porfiii!»', 820, 840)
+    ramiro_human(cr, 1120, 800, 520, face=face_ramiro('normal', 'smile'), arm_r=(0.3,), facing=1)
+    label(cr, 'Ramiro', 1120, 840)
+    ramiro_human(cr, 1400, 800, 520, face=face_ramiro('bang', 'sad'), arm_l=(2.5,), arm_r=(2.5,), facing=-1)
+    label(cr, 'Asustado (ojos «!»)', 1400, 840)
     # taxi
-    x0, y0 = 1260, 640
-    rrect(cr, x0, y0 - 120, 480, 140, 50)
+    x0, y0, k = 1560, 560, 0.62
+    cr.save()
+    cr.translate(x0, y0)
+    cr.scale(k, k)
+    rrect(cr, 0, -120, 480, 140, 50)
     fill_stroke(cr, GOLD, 6)
-    rrect(cr, x0 + 70, y0 - 210, 300, 110, 45)
+    rrect(cr, 70, -210, 300, 110, 45)
     fill_stroke(cr, GOLD, 6)
-    rrect(cr, x0 + 100, y0 - 190, 110, 80, 18)
+    rrect(cr, 100, -190, 110, 80, 18)
     fill_stroke(cr, hexc('9fe3ff'), 4)
-    rrect(cr, x0 + 230, y0 - 190, 110, 80, 18)
+    rrect(cr, 230, -190, 110, 80, 18)
     fill_stroke(cr, hexc('9fe3ff'), 4)
     cr.save()
-    rrect(cr, x0 + 230, y0 - 190, 110, 80, 18)
+    rrect(cr, 230, -190, 110, 80, 18)
     cr.clip()
-    shaded_ball(cr, x0 + 285, y0 - 120, 40, hexc('eebd93'), hexc('c98f62'))
-    eyes(cr, x0 + 285, y0 - 120, 40, 'happy')
-    mouth(cr, x0 + 285, y0 - 120, 40, 'open')
+    shaded_ball(cr, 285, -120, 40, hexc('e9b98f'), hexc('c98f62'))
+    eyes(cr, 285, -120, 40, 'happy')
+    mouth(cr, 285, -120, 40, 'open')
     cr.restore()
-    rrect(cr, x0 + 190, y0 - 240, 70, 30, 6)
+    rrect(cr, 190, -240, 70, 30, 6)
     fill_stroke(cr, WHITE, 4)
-    text(cr, 'TAXI', x0 + 225, y0 - 217, 18, INK)
-    for wx in (x0 + 100, x0 + 380):
-        circle(cr, wx, y0 + 20, 45)
+    text(cr, 'TAXI', 225, -217, 18, INK)
+    for wx in (100, 380):
+        circle(cr, wx, 20, 45)
         fill_stroke(cr, hexc('3a3a44'), 6)
-        circle(cr, wx, y0 + 20, 18)
+        circle(cr, wx, 20, 18)
         fill_stroke(cr, GREY, 4)
-    label(cr, 'El taxi', 1500, 740)
+    cr.restore()
+    label(cr, 'El taxi de Ramiro', 1710, 640)
 
 
-card('TOMI', 'Primo de Matheo', ['r14.png', 'r15.png', 'r17.png'],
-     ['Buzo y gorra negros (como la figura del original). Le saca el celu a Matheo y, arrepentido,',
-      'va en taxi a devolvérselo: la ola roja lo deja atrapado en el Laberinto. Asustado: ojos «!».'],
-     d_tomi, '04_tomi.png',
-     [('Piel', hexc('eebd93')), ('Buzo', BLACK), ('Taxi', GOLD)])
+card('TOMI y RAMIRO', 'El primo · El vecino', ['r17.png', 'r14.png', 'r16.png'],
+     ['TOMI (primo): solo en el prólogo; le pide el celu a Matheo. Volverá más adelante.',
+      'RAMIRO (vecino, nombre provisional): vuelve en taxi a casa y la ola lo deja atrapado en el Laberinto.'],
+     d_tomi, '04_tomi_ramiro.png',
+     [('Tomi', hexc('eebd93')), ('Ramiro', hexc('e9b98f')), ('Campera', BLACK), ('Taxi', GOLD)])
 
 
 # ------------------------------------------------------------------ AGENTE

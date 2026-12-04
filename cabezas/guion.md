@@ -19,13 +19,14 @@ Estas reglas no se explican todas en pantalla. Sirven para que todo sea coherent
 | **La Gema Verde** | Exe cree que es la salida, pero es solo una cáscara. Dentro está la de verdad. |
 | **La Gema Roja** | Abre portales entre mundos, pero es inestable. Los portales «arrastran» gente y, al final, la gema estalla en una ola roja (el «tsunami»). |
 | **El Laberinto** | La zona morada entre los dos mundos. Está lleno de puertas, y cada código es una dirección del mundo humano. **62 P20** = calle 62, puerta 20: la casa de Matheo. |
-| **Tomi** *(propuesta)* | El nene que le pide el celular a Matheo en el prólogo es **su primo**. Se queda con el celular y, arrepentido, toma un taxi para devolvérselo en su casa. La ola roja lo arrastra desde el taxi al Laberinto, donde queda atrapado (ropa negra, ojos de «!», boca triste). Es el conocido que Matheo encuentra entre las puertas. Se queda atrás, lo que prepara su regreso como alien en la Parte 2. |
+| **Tomi** | El primo de Matheo. En la Parte 1 **solo aparece en el prólogo**: le pide el celular a Matheo y se queda con él cuando Matheo desaparece. Volverá más adelante (como alien) y se reencontrarán. |
+| **Ramiro** *(nombre provisional)* | Vecino de Matheo: un conocido, **no es de la familia**. Vive en el mismo edificio (calle 62, puerta 20). Volvía a casa en taxi cuando la ola roja lo arrastró al Laberinto, donde queda atrapado. Adulto, pelado, campera negra; cuando se asusta, sus ojos se vuelven «!». |
 | **El Agente** | Hombre de negro. Atrapa a Matheo en su casa y después vigila la sala de la cápsula en el Área 51: es la misma persona. |
 
 ### Nombres
 Mientras no se revelan, los subtítulos usan **???** (Matheo), **OR** (Ojos Rojos, luego Exe) y **Señora** (luego la Abuela).
 
-*Nota: en el original, quien estaba entre las puertas era la madre de Matheo. Aquí pasa a ser Tomi.*
+*Nota: en el original, quien estaba en el taxi y entre las puertas era la madre de Matheo. Aquí pasa a ser Ramiro, un vecino.*
 
 ---
 
@@ -124,9 +125,9 @@ Zona morada, llena de puertas. Matheo aparece de nuevo blanco y entero.
 
 > **MATHEO:** ¿Dónde… estoy?
 
-Corte breve al mundo humano, un rato antes: un taxi. Atrás va TOMI, feliz, con el celular de Matheo en la mano.
+Corte breve al mundo humano, un rato antes: un taxi. Atrás va RAMIRO, el vecino, contento, volviendo a casa.
 
-> **TOMI:** ¡Por la izquierda, señor! Calle 62…
+> **RAMIRO:** ¡Por la izquierda, señor! Calle 62…
 
 Por la ventanilla se ve un resplandor rojo que se acerca. *Corte.*
 
@@ -140,26 +141,26 @@ Al tocar el suelo, su cuerpo se vuelve **rojo** y sus ojos **completamente negro
 > **OR:** Ya no soy un pedazo de nadie… ¡ES MOMENTO… DEL EXE!
 
 ### ESCENA 10: «¿CUÁL ES LA TUYA?» *(3:25–3:52)*
-Entre las puertas, Matheo encuentra a TOMI: sigue siendo humano, pero está todo de negro, con ojos de «!» y boca triste. Tiene el celular de Matheo en la mano.
+Entre las puertas, Matheo encuentra a RAMIRO, su vecino: sigue siendo humano, con su campera negra, los ojos de «!» y la boca triste.
 
-> **TOMI:** ¿Matheo? ¿Sos vos? ¿Qué es esto?
-> **MATHEO:** ¡¿Tomi?! No sé… Hay puertas por todos lados. *(señala detrás de él)* Y detrás mío, más.
-> **TOMI:** Yo iba en el taxi a devolverte el celu y… ¡pum! Aparecí acá.
+> **RAMIRO:** ¿Matheo? ¿Sos vos? ¿Qué es esto?
+> **MATHEO:** ¡¿Ramiro?! No sé… Hay puertas por todos lados. *(señala detrás de él)* Y detrás mío, más.
+> **RAMIRO:** Yo volvía a casa en el taxi y… ¡pum! Aparecí acá.
 > **MATHEO:** Bueno, lo único que importa: ¿por cuál entraste vos? ¿Cuál es la tuya?
-> **TOMI** *(señala)*: Esta.
+> **RAMIRO** *(señala)*: Esta.
 
 La puerta dice **62 P20**.
 
-> **MATHEO:** ¡62 P20! ¡Esa es mi casa!
+> **MATHEO:** ¡62 P20! ¡Es nuestro edificio!
 > **MATHEO** *(salta)*: ¡Abu, aguantá! ¡Voy a buscar ayuda!
 
-*(Sustituye a «¡Al agua pato!».)* Matheo entra; sigue siendo una cabeza blanca. Exe, invisible, pasa rozando a Tomi y se cuela detrás.
+*(Sustituye a «¡Al agua pato!».)* Matheo entra; sigue siendo una cabeza blanca. Exe, invisible, pasa rozando a Ramiro y se cuela detrás.
 
 > **EXE:** ¡Por fin!
 
-La puerta se cierra de golpe en la cara de Tomi.
+La puerta se cierra de golpe en la cara de Ramiro.
 
-> **TOMI:** ¡Eh! ¡ESPÉRENME!
+> **RAMIRO:** ¡Eh! ¡ESPÉRENME!
 
 ### ESCENA 11: EN CASA *(3:52–4:10)*
 El cuarto de Matheo. Sale por el placard.
@@ -197,7 +198,7 @@ Entra. Ve la cápsula rota… y una puerta con una «D» que antes no estaba.
 > **AGENTE:** ¿Y esto?… *(sorbe el café)* Bueno. Voy a entrar.
 
 ### ESCENA 15: CIERRE *(5:10–5:18)*
-Negro. **CONTINUARÁ…** Debajo: *¿Dónde está la Abuela? ¿Qué quiere Exe? ¿Y qué será de Tomi, atrapado en el Laberinto?*
+Negro. **CONTINUARÁ…** Debajo: *¿Dónde está la Abuela? ¿Qué quiere Exe? ¿Y qué será de Ramiro, atrapado en el Laberinto?*
 
 ---
 
@@ -205,9 +206,9 @@ Negro. **CONTINUARÁ…** Debajo: *¿Dónde está la Abuela? ¿Qué quiere Exe? 
 
 1. **El prólogo del 12/9 pasa al principio:** ahora explica por qué Matheo está en el Mundo de las Cabezas (su enojo lo «arrancó»).
 2. **Exe tiene un origen:** es la rabia de Matheo separada. Por eso son iguales y por eso Matheo se pone rojo al enojarse.
-3. **La figura de las puertas** (en el original, la madre de Matheo) pasa a ser **Tomi**, que quedó atrapado después de ir en taxi. «¿Cuál es la tuya?» significa «¿por qué puerta entraste?».
-4. **«62 P20»** es la dirección de la casa de Matheo (calle 62, puerta 20), adonde iba el taxi de Tomi.
-5. **El nene del celular es Tomi, el primo.** Queda atrapado en el Laberinto, lo que prepara que vuelva como alien en la Parte 2.
+3. **La persona del taxi y de las puertas** (en el original, la madre de Matheo) pasa a ser **Ramiro**, un vecino. «¿Cuál es la tuya?» significa «¿por qué puerta entraste?».
+4. **«62 P20»** es la dirección del edificio donde viven Matheo y Ramiro (calle 62, puerta 20), adonde iba el taxi.
+5. **El nene del celular es Tomi, el primo.** Solo aparece en el prólogo; volverá más adelante.
 6. **Matheo no cambia a color piel** al cruzar: es blanco puro en los dos mundos.
 7. **El guardia del Área 51 es el mismo Agente** que lo atrapó.
 8. **Exe puede ser invisible cuando quiere,** en los dos mundos. Se hace visible para concentrarse y abrir la puerta dimensional.

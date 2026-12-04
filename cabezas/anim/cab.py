@@ -154,17 +154,22 @@ def eyes(cr, x, y, r, style='normal', look=(0, 0), blink=0.0, alpha=1.0, color=I
                 cr.line_to(ex + w / 2, ey)
                 cr.stroke()
                 continue
-            cr.save()
-            if style == 'angry':  # recorte en diagonal: esquina interior superior
-                inner_x = ex - side * w
-                outer_x = ex + side * w
-                poly(cr, [(outer_x, ey - h), (outer_x, ey + h), (inner_x, ey + h), (inner_x, ey + h * 0.02), (outer_x, ey - h * 0.55)])
-                cr.clip()
-            rrect(cr, ex - w / 2, ey - hh / 2, w, hh, w * 0.32)
-            setc(cr, color, alpha)
-            cr.fill()
-            _glint(cr, ex - w * 0.18 * side * (-1 if style == 'angry' else 1) + lx * w * 0.1, ey - hh * 0.2 + (h * 0.2 if style == 'angry' else 0), w * 0.17, alpha)
-            cr.restore()
+            if style == 'angry':
+                # ojo con el borde superior inclinado hacia el centro (simétrico)
+                ox, ix = ex + side * w / 2, ex - side * w / 2
+                pts = [(ox, ey - hh / 2), (ix, ey - hh / 2 + hh * 0.42), (ix, ey + hh / 2), (ox, ey + hh / 2)]
+                poly(cr, pts)
+                setc(cr, color, alpha)
+                cr.set_line_join(cairo.LINE_JOIN_ROUND)
+                cr.set_line_width(w * 0.22)
+                cr.fill_preserve()
+                cr.stroke()
+                _glint(cr, ex - w * 0.12 + lx * w * 0.1, ey + hh * 0.05, w * 0.15, alpha)
+            else:
+                rrect(cr, ex - w / 2, ey - hh / 2, w, hh, w * 0.32)
+                setc(cr, color, alpha)
+                cr.fill()
+                _glint(cr, ex - w * 0.15 + lx * w * 0.1, ey - hh * 0.18, w * 0.16, alpha)
             if style in ('angry', 'sad', 'worried', 'scared'):
                 # ceja
                 cr.set_line_width(r * 0.07)
@@ -240,7 +245,7 @@ def eyes_or(cr, x, y, r, look=(0, 0), alpha=1.0, glow=0.0, color=RED):
             cr.save()
             poly(cr, pts)
             cr.set_line_width(r * 0.25)
-            cr.set_source_rgba(1, 0.2, 0.2, 0.25 * glow * alpha)
+            cr.set_source_rgba(1, 0.2, 0.2, 0.1 * glow * alpha)
             cr.stroke()
             cr.restore()
         poly(cr, pts)
@@ -516,7 +521,6 @@ def or_head(cr, x, y, r, mth='smirk', look=(0, 0), alpha=1.0, glow=0.5, sx=1.0, 
     cr.translate(x, y)
     cr.scale(sx, sy)
     cr.translate(-x, -y)
-    or_cracks(cr, x + look[0] * r * 0.14, y, r, alpha)
     eyes_or(cr, x, y, r, look, alpha, glow)
     mouth(cr, x, y, r, mth, look, alpha, open_amt)
     cr.restore()
@@ -732,6 +736,19 @@ def human(cr, x, feet_y, h, skin=SKIN, hair=HAIR, shirt=BLUE, pants=BLUE_SH, sho
         cr.set_line_width(r * 0.085)
         setc(cr, INK, alpha)
         cr.stroke()
+    elif hair_style == 'bald':  # pelado con pelo a los costados (Ramiro)
+        cr.save()
+        circle(cr, x, hy, r)
+        cr.clip()
+        for side in (-1, 1):
+            ellipse(cr, x + side * r * 1.02, hy - r * 0.05, r * 0.28, r * 0.42)
+            setc(cr, hexc('6b5a4e'), alpha)
+            cr.fill()
+        cr.restore()
+        circle(cr, x, hy, r)
+        cr.set_line_width(r * 0.085)
+        setc(cr, INK, alpha)
+        cr.stroke()
     elif hair_style == 'cap':  # gorra (Tomi)
         cr.save()
         circle(cr, x, hy, r)
@@ -856,6 +873,34 @@ def face_plain(eye='normal', mth='flat', look=(0, 0)):
         eyes(cr, x, y + r * 0.05, r, eye, look)
         mouth(cr, x, y, r, mth, look)
     return f
+
+
+def face_ramiro(eye='normal', mth='smile', look=(0, 0), open_amt=1.0):
+    def f(cr, x, y, r):
+        eyes(cr, x, y + r * 0.02, r, eye, look)
+        # bigote
+        mx = x + look[0] * r * 0.14
+        my = y + r * 0.26
+        for side in (-1, 1):
+            ellipse(cr, mx + side * r * 0.15, my, r * 0.17, r * 0.08)
+            setc(cr, hexc('6b5a4e'))
+            cr.fill()
+        mouth(cr, x, y + r * 0.1, r, mth, look, open_amt=open_amt)
+    return f
+
+
+def ramiro_human(cr, x, feet, h, face=None, **kw):
+    """Ramiro, el vecino: adulto, pelado, bigote, campera negra."""
+    return human(cr, x, feet, h, skin=hexc('e9b98f'), shirt=BLACK, pants=hexc('4a4d58'), hair_style='bald',
+                 face=face or face_ramiro(), shirt_deco=deco_zip, **kw)
+
+
+def deco_zip(cr, x, y, r, alpha=1.0):
+    cr.set_line_width(r * 0.05)
+    cr.set_source_rgba(0.55, 0.55, 0.6, alpha)
+    cr.move_to(x, y - r * 0.5)
+    cr.line_to(x, y + r * 0.45)
+    cr.stroke()
 
 
 def matheo_human(cr, x, feet, h, face=None, **kw):
