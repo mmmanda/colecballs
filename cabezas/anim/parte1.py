@@ -66,11 +66,11 @@ SCENES.append(Scene('titulo', 7.0, s0_draw, s0_sound))
 
 # ====================================================================== 1. PRÓLOGO (12/9)
 P1_LINES = [
-    (6.0, 8.4, 'TOMI', '¿Me prestás el celu?'),
-    (8.8, 9.8, 'MATHEO', 'No.'),
-    (10.2, 12.8, 'TOMI', 'Daaale… ¡Porfiii!'),
-    (13.0, 16.4, 'MATHEO', 'No. No. ¡NO! ¡N…!'),
-    (21.9, 24.4, 'TOMI', 'Bueno… por no querer prestármelo.'),
+    (6.0, 8.4, 'TOMI', '¿Me prestás el celu?', ['phone', '?']),
+    (8.8, 9.8, 'MATHEO', 'No.', ['no']),
+    (10.2, 12.8, 'TOMI', 'Daaale… ¡Porfiii!', ['plead', 'phone', ':3']),
+    (13.0, 16.4, 'MATHEO', 'No. No. ¡NO! ¡N…!', [['no'], ['no', 'no'], ['no', 'no', 'angry']]),
+    (21.9, 24.4, 'TOMI', 'Bueno… por no querer prestármelo.', [['...'], ['phone', ':^']]),
 ]
 ZAP = 16.4
 
@@ -172,10 +172,9 @@ def p1_draw(cr, t):
             fill_stroke(cr, hexc('3a3d4a'), 4)
     cr.restore()
     # globos
-    if 6.0 <= t < 8.6:
-        sx, sy = cam.to_screen(tx + 150, -330)
-        thought(cr, sx + 90, sy, 75, icon_phone, seg(t, 6.0, 6.25))
-        text(cr, '?', sx + 150, sy + 25, 70, INK, alpha=seg(t, 6.0, 6.25))
+    if t < ZAP:
+        say(cr, cam, t, P1_LINES, 'MATHEO', 20, -440)
+    say(cr, cam, t, P1_LINES, 'TOMI', tx - 20, -380)
     if 17.4 <= t < 19.8:
         sx, sy = cam.to_screen(tx + 110, -330)
         bubble(cr, sx, sy, 50, '?', seg(t, 17.4, 17.6) * (1 - seg(t, 19.5, 19.8)))
@@ -265,10 +264,10 @@ OX, OY, OR_R = mp.OR_POS
 MX, MY, M_R = mp.MATHEO
 RGX, RGY = OX + 330, -110.0      # dónde flota la Gema Roja
 G_LINES = [
-    (0.3, 3.4, 'OR', '¡Por fin! ¡La gema es mía! Jajaja…'),
-    (7.0, 9.0, 'OR', '¿Eh? Vamos… ¡FUNCIONÁ!'),
-    (9.0, 10.2, 'OR', '¡No sirve para nada!'),
-    (13.4, 16.6, '???', '¿Y eso rojo?… No puedo dejar que se la quede.'),
+    (0.3, 3.4, 'OR', '¡Por fin! ¡La gema es mía! Jajaja…', [['gem_g', '!'], ['gem_g', 'laugh']]),
+    (7.0, 9.0, 'OR', '¿Eh? Vamos… ¡FUNCIONÁ!', [['gem_g', '?'], ['gem_g', '!!', 'angry']]),
+    (9.0, 10.2, 'OR', '¡No sirve para nada!', ['gem_g', 'no', 'angry']),
+    (13.4, 16.6, '???', '¿Y eso rojo?… No puedo dejar que se la quede.', [['gem_r', '?'], ['gem_r', 'arrow_l', 'or', 'no']]),
 ]
 SHARDS = [(-1, -1.3, 0.3), (1, -1.5, -0.4), (-1.4, -0.6, 0.7), (1.3, -0.7, -0.9)]
 
@@ -371,6 +370,8 @@ def g_draw(cr, t):
     if 6.0 <= t < 7.0:
         sx, sy = cam.to_screen(OX + OR_R, OY - OR_R * 1.1)
         bubble(cr, sx, sy, 52, '?', seg(t, 6.0, 6.2))
+    say(cr, cam, t, G_LINES, 'OR', OX - 30, OY - OR_R - 15)
+    say(cr, cam, t, G_LINES, '???', MX, MY - M_R - 15)
     vignette(cr, 0.6)
 
 
@@ -398,8 +399,8 @@ SCENES.append(Scene('gema', 17.0, g_draw, g_sound, G_LINES))
 
 # ====================================================================== 4. PERSECUCIÓN
 C_LINES = [
-    (6.0, 7.6, 'OR', '¡¿Vos?! …¡Chau!'),
-    (7.8, 9.4, '???', '¡Eh! ¡Vení para acá!'),
+    (6.0, 7.6, 'OR', '¡¿Vos?! …¡Chau!', [['!?'], ['run', 'sweat']]),
+    (7.8, 9.4, '???', '¡Eh! ¡Vení para acá!', ['!', 'angry', 'arrow_l']),
 ]
 TRIP = 10.6
 PORTAL = (OX + 1050, -430.0)
@@ -548,8 +549,13 @@ def c_draw(cr, t):
     if 5.6 <= t < 7.4:
         a = seg(t, 5.6, 5.75) * (1 - seg(t, 7.1, 7.4))
         for (x_, r_) in ((OX - 235, M_R), (OX, OR_R)):
+            if x_ == OX and t >= 5.95:
+                continue  # OR ya habla con su globo de iconos
             sx, sy = cam.to_screen(x_ + r_ * 0.8, -r_ * 2.1)
             bubble(cr, sx, sy, 48, '!', a)
+    ox_, ody_, _, _ = c_or(t)
+    say(cr, cam, t, C_LINES, 'OR', ox_, OY + ody_ - OR_R - 15)
+    say(cr, cam, t, C_LINES, '???', mx, MY + mdy - M_R - 15)
     if t >= 17.6:
         sx, sy = cam.to_screen(PORTAL[0], PORTAL[1])
         suction_lines(cr, sx, sy, t, seg(t, 17.8, 18.6), 700)
@@ -592,12 +598,12 @@ SCENES.append(Scene('persecucion', 21.0, c_draw, c_sound, C_LINES))
 
 # ====================================================================== 5. LA ABUELA
 A_LINES = [
-    (0.8, 2.2, 'SEÑORA', '¡Matheo!'),
-    (3.2, 5.2, 'SEÑORA', '¡MATHEOOO!'),
+    (0.8, 2.2, 'SEÑORA', '¡Matheo!', ['matheo_h', '?']),
+    (3.2, 5.2, 'SEÑORA', '¡MATHEOOO!', ['matheo_h', '?', '!']),
     (12.6, 14.0, 'SEÑORA', '(grito)'),
-    (15.5, 17.2, 'OR', '(grito mientras vuela)'),
-    (19.4, 20.6, 'MATHEO', '¿…Abu?'),
-    (21.0, 23.6, 'ABUELA', '¿M… Matheo? ¿Sos vos?'),
+    (15.5, 17.2, 'OR', '(grito mientras vuela)', ['!!']),
+    (19.4, 20.6, 'MATHEO', '¿…Abu?', ['abuela', '?']),
+    (21.0, 23.6, 'ABUELA', '¿M… Matheo? ¿Sos vos?', [['head', '?'], ['matheo_h', '?', ':3']]),
 ]
 AB_X = PORTAL[0]          # donde cae la abuela
 AB_R = 110.0
@@ -641,6 +647,7 @@ def a_draw(cr, t):
             k = seg(t, 7.9, 8.4)
             clothes_pile(cr, 0, lerp(-200, 0, ease_out(k)), 1.2, WHITE, BLACK, deco_flowers)
         cr.restore()
+        say(cr, cam, t, A_LINES, 'SEÑORA', 0, -490)
         if 6.0 <= t < 6.9:
             sx, sy = cam.to_screen(120, -560)
             bubble(cr, sx, sy, 54, '!', seg(t, 6.0, 6.15) * (1 - seg(t, 6.7, 6.9)))
@@ -735,6 +742,11 @@ def a_draw(cr, t):
     if 12.0 <= t < 14.3:
         sx, sy = cam.to_screen(ax + AB_R * 0.8, -AB_R * 2.3)
         bubble(cr, sx, sy, 50, '!', seg(t, 12.0, 12.2) * (1 - seg(t, 14.0, 14.3)))
+    if 15.5 <= t < 17.6:
+        k = seg(t, 15.5, 17.3)
+        say(cr, cam, t, A_LINES, 'OR', lerp(AB_X + 1300, AB_X - 1300, k), -700 + 300 * (2 * k - 1) ** 2 - 100 - OR_R)
+    say(cr, cam, t, A_LINES, 'ABUELA', AB_X, -AB_R * 2 - 15)
+    say(cr, cam, t, A_LINES, 'MATHEO', MAT_END, -M_R * 2 - 15)
     if t >= 24.6:
         sx, sy = cam.to_screen(AB_X + 150, -AB_R * 2)
         hearts(cr, sx, sy, t, 24.6)
@@ -785,12 +797,12 @@ SCENES.append(Scene('abuela', 30.0, a_draw, a_sound, A_LINES))
 
 # ====================================================================== 6. LA ABUELA SE BORRA
 B_LINES = [
-    (2.6, 5.6, 'MATHEO', 'Abu… ¿no ves lo que te está pasando?'),
+    (2.6, 5.6, 'MATHEO', 'Abu… ¿no ves lo que te está pasando?', [['abuela_x', '!?']]),
     (6.0, 7.8, 'ABUELA', '¿Qué cosa, nene?'),
-    (12.2, 13.8, 'MATHEO', '¡ABU! ¡MIRATE!'),
+    (12.2, 13.8, 'MATHEO', '¡ABU! ¡MIRATE!', ['eye', 'abuela_x', '!!']),
     (14.8, 16.4, 'ABUELA', '(grito)'),
-    (17.8, 21.4, 'MATHEO', 'No… no, no, no. ¡ABUELA!'),
-    (22.6, 25.8, 'MATHEO', '¡Eh! ¡EH! ¡A MÍ NO! ¡A MÍ N…!'),
+    (17.8, 21.4, 'MATHEO', 'No… no, no, no. ¡ABUELA!', [['...'], ['no', 'no'], ['abuela', 'broken']]),
+    (22.6, 25.8, 'MATHEO', '¡Eh! ¡EH! ¡A MÍ NO! ¡A MÍ N…!', [['!', '!'], ['head_scared', 'no', '!']]),
 ]
 BX_A, BX_M = AB_X + 48, MAT_END - 48
 HOLES_A = make_holes(BX_A, -AB_R, AB_R * 1.1, 26, 4)
@@ -880,7 +892,8 @@ def b_draw(cr, t):
         bubble(cr, sx, sy, 48, '!', seg(t, 14.4, 14.6))
     if 21.9 <= t < 22.8:
         sx, sy = cam.to_screen(BX_M + M_R * 0.9, -M_R * 2.2)
-        bubble(cr, sx, sy, 48, '!', seg(t, 21.9, 22.1))
+        bubble(cr, sx, sy, 48, '!', seg(t, 21.9, 22.1) * (1 - seg(t, 22.5, 22.6)))
+    say(cr, cam, t, B_LINES, 'MATHEO', BX_M, -M_R * 2 - 15)
     # glitch: líneas de interferencia
     gl = 0.0
     if 1.2 <= t < 3.0 or 7.8 <= t < 16.6:
@@ -933,8 +946,8 @@ SCENES.append(Scene('borrado', 26.4, b_draw, b_sound, B_LINES))
 
 # ====================================================================== 7. EL TSUNAMI ROJO
 T_LINES = [
-    (8.0, 10.4, 'OR', '¡Maldita cosa! ¡Abrite!'),
-    (11.6, 13.6, 'OR', 'Ay no. Esto no es bue…'),
+    (8.0, 10.4, 'OR', '¡Maldita cosa! ¡Abrite!', [['angry', '!!'], ['door', 'angry']]),
+    (11.6, 13.6, 'OR', 'Ay no. Esto no es bue…', [['wave', '!'], ['wave', 'no', '...']]),
 ]
 WALL_X = 9000.0
 T_OR_X = WALL_X - 170
@@ -1119,6 +1132,7 @@ def t_draw(cr, t):
         cr.fill()
     fx = lerp(-300, W + 500, ease(seg(t, 13.4, 14.6)))
     red_wave(cr, fx, t)
+    say(cr, cam, t, T_LINES, 'OR', T_OR_X, -OR_R * 2 - 15)
     vignette(cr, 0.55)
     if t >= 14.6:
         pul = 0.06 * math.sin(t * 5)

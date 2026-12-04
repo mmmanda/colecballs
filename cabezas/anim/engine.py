@@ -268,7 +268,8 @@ class Audio:
 # ============================================================== DIÁLOGOS
 def talk(t, lines, who, base=None):
     """Si `who` está hablando en t, devuelve la apertura de boca (0..1); si no, None."""
-    for (t0, t1, sp, _txt) in lines:
+    for ln in lines:
+        t0, t1, sp = ln[0], ln[1], ln[2]
         if sp == who and t0 <= t < t1:
             ph = (t - t0)
             amp = 0.25 + 0.75 * abs(math.sin(ph * 13.0 + 0.3 * math.sin(ph * 5)))
@@ -743,7 +744,8 @@ def render_episode(scenes, out, title='CABEZAS'):
     k = 1
     with open(srt, 'w', encoding='utf-8') as f:
         for sc, s0 in zip(scenes, starts):
-            for (t0, t1, sp, txt) in sc.lines:
+            for ln in sc.lines:
+                t0, t1, sp, txt = ln[:4]
                 if not txt:
                     continue
                 f.write(f'{k}\n{fmt_srt(s0 + t0)} --> {fmt_srt(s0 + t1)}\n{sp}: {txt}\n\n')
@@ -791,3 +793,258 @@ def preview(scenes, times, prefix):
         surf.write_to_png(p)
         outs.append(p)
     return outs
+
+
+# ============================================================== GLOBOS DE DIÁLOGO CON ICONOS
+def _ico_text(cr, x, y, s, txt, color=INK, rot=0.0):
+    cr.save()
+    cr.translate(x, y)
+    cr.rotate(rot)
+    text(cr, txt, 0, s * 0.36, s * (1.0 if len(txt) < 2 else 0.72), color)
+    cr.restore()
+
+
+def _mini_face(cr, x, y, s, base=WHITE, eyes_=None, mouth_=None):
+    shaded_ball(cr, x, y, s * 0.46, base, darken(base, 0.15), lw=s * 0.05)
+    if eyes_:
+        eyes_(cr, x, y, s * 0.46)
+    if mouth_:
+        mouth_(cr, x, y, s * 0.46)
+
+
+def _ico_no(cr, x, y, s):
+    circle(cr, x, y, s * 0.4)
+    cr.set_line_width(s * 0.12)
+    cr.set_source_rgb(0.9, 0.1, 0.15)
+    cr.stroke()
+    cr.move_to(x - s * 0.28, y - s * 0.28)
+    cr.line_to(x + s * 0.28, y + s * 0.28)
+    cr.stroke()
+
+
+def _ico_angry(cr, x, y, s):
+    cr.set_line_width(s * 0.13)
+    cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    cr.set_source_rgb(0.9, 0.1, 0.15)
+    for a in (0.785, 2.356, 3.927, 5.498):
+        cx, cy = x + math.cos(a) * s * 0.22, y + math.sin(a) * s * 0.22
+        cr.move_to(cx + math.cos(a + 1.2) * s * 0.17, cy + math.sin(a + 1.2) * s * 0.17)
+        cr.curve_to(cx, cy, cx, cy, cx + math.cos(a - 1.2) * s * 0.17, cy + math.sin(a - 1.2) * s * 0.17)
+        cr.stroke()
+
+
+def _ico_heart(cr, x, y, s, broken=False):
+    cr.save()
+    cr.translate(x, y + s * 0.05)
+    k = s * 0.42
+    cr.move_to(0, k * 0.75)
+    cr.curve_to(-k * 1.3, -k * 0.2, -k * 0.55, -k * 1.15, 0, -k * 0.4)
+    cr.curve_to(k * 0.55, -k * 1.15, k * 1.3, -k * 0.2, 0, k * 0.75)
+    fill_stroke(cr, hexc('ff4d6a'), s * 0.05)
+    if broken:
+        cr.move_to(0, -k * 0.4)
+        cr.line_to(-k * 0.15, 0)
+        cr.line_to(k * 0.12, k * 0.2)
+        cr.line_to(0, k * 0.75)
+        cr.set_line_width(s * 0.08)
+        setc(cr, WHITE)
+        cr.stroke()
+    cr.restore()
+
+
+def _ico_arrow(cr, x, y, s, d=1):
+    cr.save()
+    cr.translate(x, y)
+    cr.scale(d, 1)
+    poly(cr, [(-s * 0.4, -s * 0.12), (s * 0.05, -s * 0.12), (s * 0.05, -s * 0.3), (s * 0.42, 0),
+              (s * 0.05, s * 0.3), (s * 0.05, s * 0.12), (-s * 0.4, s * 0.12)])
+    fill_stroke(cr, hexc('3a8dff'), s * 0.05)
+    cr.restore()
+
+
+def _ico_eye(cr, x, y, s):
+    cr.move_to(x - s * 0.45, y)
+    cr.curve_to(x - s * 0.2, y - s * 0.35, x + s * 0.2, y - s * 0.35, x + s * 0.45, y)
+    cr.curve_to(x + s * 0.2, y + s * 0.35, x - s * 0.2, y + s * 0.35, x - s * 0.45, y)
+    fill_stroke(cr, WHITE, s * 0.07)
+    circle(cr, x, y, s * 0.16)
+    setc(cr, INK)
+    cr.fill()
+
+
+def _ico_sweat(cr, x, y, s):
+    sweat(cr, x - s * 0.75 * 0.5 / 0.5 * 0 - s * 0.6, y + s * 0.2, s * 0.9)
+
+
+def _ico_dots(cr, x, y, s):
+    for i in (-1, 0, 1):
+        circle(cr, x + i * s * 0.28, y + s * 0.1, s * 0.08)
+        setc(cr, INK)
+        cr.fill()
+
+
+def _ico_wave(cr, x, y, s):
+    cr.move_to(x - s * 0.45, y + s * 0.35)
+    cr.curve_to(x - s * 0.4, y - s * 0.3, x + s * 0.3, y - s * 0.5, x + s * 0.4, y - s * 0.05)
+    cr.curve_to(x + s * 0.2, y - s * 0.2, x, y, x + s * 0.1, y + s * 0.35)
+    cr.close_path()
+    fill_stroke(cr, GEM_R, s * 0.05)
+
+
+def _ico_run(cr, x, y, s):
+    matheo_head(cr, x + s * 0.12, y, s * 0.3, 'scared', 'o', look=(1, 0))
+    cr.set_line_width(s * 0.06)
+    cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    setc(cr, INK)
+    for i in (-1, 0, 1):
+        cr.move_to(x - s * 0.25, y + i * s * 0.16)
+        cr.line_to(x - s * 0.48, y + i * s * 0.16)
+    cr.stroke()
+
+
+def _face_eyes(style):
+    def f(cr, x, y, r):
+        eyes(cr, x, y, r, style)
+    return f
+
+
+def _face_mouth(kind):
+    def f(cr, x, y, r):
+        mouth(cr, x, y, r, kind)
+    return f
+
+
+def _ico_plead(cr, x, y, s):  # cara suplicante :3 con ojos brillantes
+    r = s * 0.46
+    shaded_ball(cr, x, y, r, hexc('eebd93'), hexc('c98f62'), lw=s * 0.05)
+    for side in (-1, 1):
+        circle(cr, x + side * r * 0.36, y - r * 0.1, r * 0.2)
+        setc(cr, INK)
+        cr.fill()
+        circle(cr, x + side * r * 0.36 - r * 0.06, y - r * 0.16, r * 0.08)
+        setc(cr, WHITE)
+        cr.fill()
+    _ico_text(cr, x, y + r * 0.42, s * 0.42, 'ω', MOUTH)
+
+
+def _ico_matheo_h(cr, x, y, s):
+    r = s * 0.46
+    shaded_ball(cr, x, y, r, SKIN, SKIN_SH, lw=s * 0.05)
+    cr.save()
+    circle(cr, x, y, r)
+    cr.clip()
+    ellipse(cr, x, y - r * 0.9, r * 1.1, r * 0.5)
+    setc(cr, HAIR)
+    cr.fill()
+    cr.restore()
+    eyes(cr, x, y + r * 0.05, r, 'normal')
+
+
+ICONS = {
+    '?': lambda cr, x, y, s: _ico_text(cr, x, y, s, '?', hexc('2f6fe0')),
+    '!': lambda cr, x, y, s: _ico_text(cr, x, y, s, '!', hexc('e0262f')),
+    '!?': lambda cr, x, y, s: _ico_text(cr, x, y, s, '!?', hexc('e0262f')),
+    '!!': lambda cr, x, y, s: _ico_text(cr, x, y, s, '!!', hexc('e0262f')),
+    ':3': lambda cr, x, y, s: _ico_text(cr, x, y, s, ':3', INK),
+    ':^': lambda cr, x, y, s: _ico_text(cr, x, y, s, ':^', INK),
+    ':(': lambda cr, x, y, s: _ico_text(cr, x, y, s, ':(', INK),
+    ':D': lambda cr, x, y, s: _ico_text(cr, x, y, s, ':D', INK),
+    '...': _ico_dots,
+    'no': _ico_no,
+    'angry': _ico_angry,
+    'heart': _ico_heart,
+    'broken': lambda cr, x, y, s: _ico_heart(cr, x, y, s, True),
+    'phone': lambda cr, x, y, s: icon_phone(cr, x, y, s * 0.6),
+    'taxi': lambda cr, x, y, s: icon_taxi(cr, x, y, s * 0.42),
+    'house': lambda cr, x, y, s: icon_house(cr, x, y, s * 0.6),
+    'door': lambda cr, x, y, s: icon_door(cr, x, y, s * 0.6),
+    'gem_g': lambda cr, x, y, s: gem(cr, x, y, s * 0.36, 'green'),
+    'gem_r': lambda cr, x, y, s: gem(cr, x, y, s * 0.36, 'red'),
+    'arrow': lambda cr, x, y, s: _ico_arrow(cr, x, y, s, 1),
+    'arrow_l': lambda cr, x, y, s: _ico_arrow(cr, x, y, s, -1),
+    'eye': _ico_eye,
+    'sweat': lambda cr, x, y, s: sweat(cr, x - s * 2.25, y + s * 1.0, s * 3.0),
+    'wave': _ico_wave,
+    'run': _ico_run,
+    'plead': _ico_plead,
+    'laugh': lambda cr, x, y, s: or_head(cr, x, y, s * 0.42, 'grin', glow=0),
+    'or': lambda cr, x, y, s: or_head(cr, x, y, s * 0.42, 'smirk', glow=0),
+    'head': lambda cr, x, y, s: matheo_head(cr, x, y, s * 0.42, 'normal', 'sad'),
+    'head_scared': lambda cr, x, y, s: matheo_head(cr, x, y, s * 0.42, 'scared', 'scream', open_amt=0.6),
+    'sad': lambda cr, x, y, s: (matheo_head(cr, x, y, s * 0.42, 'sad', 'sad'), tears(cr, x, y, s * 0.42, 0.3)),
+    'matheo_h': _ico_matheo_h,
+    'abuela': lambda cr, x, y, s: abuela_head(cr, x, y + s * 0.05, s * 0.36, 'smile', clothes='color'),
+    'abuela_x': lambda cr, x, y, s: eroded(cr, lambda c: abuela_head(c, x, y + s * 0.05, s * 0.36, 'o', clothes='color'),
+                                           make_holes(x, y, s * 0.36, 5, 2), 0.45),
+    'exe': lambda cr, x, y, s: exe_head(cr, x, y, s * 0.42, 'grin'),
+    'star': lambda cr, x, y, s: star(cr, x, y, s * 0.42, 0, 1, GOLD),
+    'boom': lambda cr, x, y, s: star(cr, x, y, s * 0.45, 0.3, 1, hexc('ff9a3a')),
+}
+
+
+def speech(cr, x, y, icons, alpha=1.0, pop=1.0, size=80, tail_dx=0.0):
+    """Globo de diálogo con iconos. (x,y) = punta de la cola (sobre el personaje)."""
+    if alpha <= 0 or not icons:
+        return
+    n = len(icons)
+    pad = size * 0.32
+    bw = n * size + (n - 1) * size * 0.15 + pad * 2
+    bh = size + pad * 2
+    bx = x - bw / 2 + tail_dx
+    bx = min(max(bx, 20), W - bw - 20)
+    by = y - bh - size * 0.45
+    by = max(by, 20)
+    cr.save()
+    k = ease_out_back(clamp(pop))
+    cx, cy = bx + bw / 2, by + bh
+    cr.translate(cx, cy)
+    cr.scale(k, k)
+    cr.translate(-cx, -cy)
+    # sombra
+    rrect(cr, bx + 6, by + 8, bw, bh, bh * 0.45)
+    cr.set_source_rgba(0, 0, 0, 0.25 * alpha)
+    cr.fill()
+    # cola
+    tx = min(max(x, bx + bh * 0.4), bx + bw - bh * 0.4)
+    cr.move_to(tx - size * 0.22, by + bh - 4)
+    cr.line_to(x, min(y, by + bh + size * 0.5))
+    cr.line_to(tx + size * 0.22, by + bh - 4)
+    cr.close_path()
+    fill_stroke(cr, WHITE, size * 0.07, alpha=alpha)
+    rrect(cr, bx, by, bw, bh, bh * 0.45)
+    fill_stroke(cr, WHITE, size * 0.07, alpha=alpha)
+    cr.move_to(tx - size * 0.18, by + bh - 2)
+    cr.line_to(tx + size * 0.18, by + bh - 2)
+    cr.set_line_width(size * 0.12)
+    setc(cr, WHITE, alpha)
+    cr.stroke()
+    # iconos
+    for i, ic in enumerate(icons):
+        ix = bx + pad + size / 2 + i * size * 1.15
+        iy = by + pad + size / 2
+        cr.save()
+        cr.push_group()
+        ICONS[ic](cr, ix, iy, size)
+        cr.pop_group_to_source()
+        cr.paint_with_alpha(alpha)
+        cr.restore()
+    cr.restore()
+
+
+def say(cr, cam, t, lines, who, wx, wy, size=80):
+    """Dibuja el globo de iconos de la línea activa de `who`. (wx,wy) = punto sobre la cabeza (mundo)."""
+    for ln in lines:
+        if len(ln) < 5 or ln[2] != who:
+            continue
+        t0, t1, icons = ln[0], ln[1], ln[4]
+        if not (t0 - 0.05 <= t < t1 + 0.4):
+            continue
+        phases = icons if icons and isinstance(icons[0], (list, tuple)) else [icons]
+        frac = clamp((t - t0) / max(0.01, t1 - t0), 0, 0.999)
+        ph = phases[int(frac * len(phases))]
+        pstart = t0 + (t1 - t0) * int(frac * len(phases)) / len(phases)
+        pop = seg(t, pstart - 0.05, pstart + 0.2)
+        alpha = 1 - seg(t, t1 + 0.15, t1 + 0.4)
+        sx, sy = cam.to_screen(wx, wy) if cam is not None else (wx, wy)
+        speech(cr, sx, sy, ph, alpha, pop, size)
+        return
