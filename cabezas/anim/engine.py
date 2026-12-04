@@ -796,11 +796,26 @@ def preview(scenes, times, prefix):
 
 
 # ============================================================== GLOBOS DE DIÁLOGO CON ICONOS
+def _txt_k(txt):
+    return 1.0 if len(txt) < 2 else (0.72 if len(txt) < 3 else 0.6)
+
+
+TEXT_ICONS = set()
+
+
+def _slot(ic):
+    """Ancho relativo que ocupa un icono dentro del globo."""
+    if ic in TEXT_ICONS and len(ic) > 2:
+        return max(1.0, 0.66 * _txt_k(ic) * len(ic) + 0.15)
+    return 1.0
+
+
 def _ico_text(cr, x, y, s, txt, color=INK, rot=0.0):
     cr.save()
     cr.translate(x, y)
     cr.rotate(rot)
-    text(cr, txt, 0, s * 0.36, s * (1.0 if len(txt) < 2 else 0.72), color)
+    k = _txt_k(txt)
+    text(cr, txt, 0, s * 0.36, s * k, color)
     cr.restore()
 
 
@@ -981,6 +996,12 @@ ICONS = {
     'boom': lambda cr, x, y, s: star(cr, x, y, s * 0.45, 0.3, 1, hexc('ff9a3a')),
 }
 
+# emoticones de texto extra (pedidos por el autor)
+for _e in [':<', ':)', ':,(', ':0', '>:(', '>:)', '>:<', '>:>', ':L', '._.', '-_-', '0-0', '7///7', '•-•', 'UwU', '7w7', '0∆0', '>∆<', '0o0', '>0<']:
+    ICONS.setdefault(_e, (lambda e: lambda cr, x, y, s: _ico_text(cr, x, y, s, e, INK))(_e))
+TEXT_ICONS.update([':<', ':)', ':,(', ':0', '>:(', '>:)', '>:<', '>:>', ':L', '._.', '-_-', '0-0', '7///7', '•-•', 'UwU', '7w7', '0∆0', '>∆<', '0o0', '>0<'])
+TEXT_ICONS.update(['?', '!', '!?', '!!', ':3', ':^', ':(', ':D'])
+
 
 def speech(cr, x, y, icons, alpha=1.0, pop=1.0, size=80, tail_dx=0.0):
     """Globo de diálogo con iconos. (x,y) = punta de la cola (sobre el personaje)."""
@@ -988,7 +1009,8 @@ def speech(cr, x, y, icons, alpha=1.0, pop=1.0, size=80, tail_dx=0.0):
         return
     n = len(icons)
     pad = size * 0.32
-    bw = n * size + (n - 1) * size * 0.15 + pad * 2
+    slots = [_slot(ic) * size for ic in icons]
+    bw = sum(slots) + (n - 1) * size * 0.15 + pad * 2
     bh = size + pad * 2
     bx = x - bw / 2 + tail_dx
     bx = min(max(bx, 20), W - bw - 20)
@@ -1019,8 +1041,10 @@ def speech(cr, x, y, icons, alpha=1.0, pop=1.0, size=80, tail_dx=0.0):
     setc(cr, WHITE, alpha)
     cr.stroke()
     # iconos
+    ix0 = bx + pad
     for i, ic in enumerate(icons):
-        ix = bx + pad + size / 2 + i * size * 1.15
+        ix = ix0 + slots[i] / 2
+        ix0 += slots[i] + size * 0.15
         iy = by + pad + size / 2
         cr.save()
         cr.push_group()
