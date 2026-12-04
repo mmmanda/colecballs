@@ -164,12 +164,12 @@ def eyes(cr, x, y, r, style='normal', look=(0, 0), blink=0.0, alpha=1.0, color=I
                 cr.set_line_width(w * 0.22)
                 cr.fill_preserve()
                 cr.stroke()
-                _glint(cr, ex - w * 0.12 + lx * w * 0.1, ey + hh * 0.05, w * 0.15, alpha)
+                _glint(cr, ex + lx * w * 0.22, ey + hh * 0.18 + ly * hh * 0.1, w * 0.17, alpha)
             else:
                 rrect(cr, ex - w / 2, ey - hh / 2, w, hh, w * 0.32)
                 setc(cr, color, alpha)
                 cr.fill()
-                _glint(cr, ex - w * 0.15 + lx * w * 0.1, ey - hh * 0.18, w * 0.16, alpha)
+                _glint(cr, ex + lx * w * 0.22, ey - hh * 0.05 + ly * hh * 0.12, w * 0.18, alpha)
             if style in ('angry', 'sad', 'worried', 'scared'):
                 # ceja
                 cr.set_line_width(r * 0.07)
@@ -250,7 +250,9 @@ def eyes_or(cr, x, y, r, look=(0, 0), alpha=1.0, glow=0.0, color=RED):
             cr.restore()
         poly(cr, pts)
         fill_stroke(cr, color, r * 0.05, alpha=alpha)
-        circle(cr, ex + side * r * 0.04, ey - r * 0.03, r * 0.035)
+        cx_ = sum(p[0] for p in pts) / 3 + lx * r * 0.03
+        cy_ = sum(p[1] for p in pts) / 3
+        circle(cr, cx_, cy_, r * 0.045)
         setc(cr, INK, alpha)
         cr.fill()
 
@@ -270,7 +272,7 @@ def or_cracks(cr, x, y, r, alpha=1.0):
         cr.stroke()
 
 
-def eyes_exe(cr, x, y, r, look=(0, 0), alpha=1.0, color=INK, glint=RED):
+def eyes_exe(cr, x, y, r, look=(0, 0), alpha=1.0, color=INK, glint=RED, outline=False):
     """Ojos negros afilados de Exe."""
     lx, ly = look
     ey = y - r * 0.14 + ly * r * 0.08
@@ -281,9 +283,15 @@ def eyes_exe(cr, x, y, r, look=(0, 0), alpha=1.0, color=INK, glint=RED):
                (ex + side * r * 0.2, ey + r * 0.12),
                (ex - side * r * 0.05, ey + r * 0.16)]
         poly(cr, pts)
-        setc(cr, color, alpha)
-        cr.fill()
-        circle(cr, ex + side * r * 0.05, ey - r * 0.02, r * 0.04)
+        if outline:
+            cr.set_line_join(cairo.LINE_JOIN_ROUND)
+            fill_stroke(cr, color, r * 0.05, alpha=alpha)
+        else:
+            setc(cr, color, alpha)
+            cr.fill()
+        cx_ = sum(p[0] for p in pts) / 4 + lx * r * 0.03
+        cy_ = sum(p[1] for p in pts) / 4
+        circle(cr, cx_, cy_, r * 0.042)
         setc(cr, glint, alpha)
         cr.fill()
 
@@ -521,7 +529,7 @@ def or_head(cr, x, y, r, mth='smirk', look=(0, 0), alpha=1.0, glow=0.5, sx=1.0, 
     cr.translate(x, y)
     cr.scale(sx, sy)
     cr.translate(-x, -y)
-    eyes_or(cr, x, y, r, look, alpha, glow)
+    eyes_exe(cr, x, y, r, look, alpha, color=RED, glint=INK, outline=True)
     mouth(cr, x, y, r, mth, look, alpha, open_amt)
     cr.restore()
 
