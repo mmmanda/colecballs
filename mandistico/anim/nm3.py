@@ -148,12 +148,12 @@ SCENES.append(Scene('card2', 4.0, lambda cr, t: (round_card(cr, t, 'ROUND 2!!', 
 U_LINES = [
     (0.8, 2.6, 'URUGUAY', '¡Vamos, vamos, vamos!'),
     (5.6, 7.4, 'GUATEMALA', '¡Pará, pará!'),
-    (8.6, 10.2, 'URUGUAY', '¿Últimas palabras?'),
-    (10.8, 11.8, 'GUATEMALA', '¿Qué?'),
-    (12.4, 14.4, 'URUGUAY', 'Dije: ¿últimas palabras?'),
-    (15.4, 16.8, 'GUATEMALA', 'So…'),
-    (21.8, 24.6, 'GUATEMALA', 'Te estiraste demasiado. Quedaste finito.'),
-    (25.2, 26.4, 'URUGUAY', '…ups.'),
+    (8.6, 10.4, 'GUATEMALA', 'Bueno… ¿Últimas palabras?'),
+    (10.8, 12.0, 'URUGUAY', '¿Qué?'),
+    (12.6, 13.8, 'GUATEMALA', 'So…'),
+    (16.4, 18.6, 'URUGUAY', '¡¿Eh?! ¡Si iba ganando!'),
+    (19.2, 21.6, 'GUATEMALA', 'Caíste en el «qué». Regla básica.'),
+    (22.2, 23.4, 'URUGUAY', '…ups.'),
 ]
 URU_C = cells_of('URUGUAY')
 GUA_C = cells_of('GUATEMALA')
@@ -163,47 +163,42 @@ TL2 = Timeline()
 TL2.take(1.0, 0.5, G_ORDER[:-2], 'URUGUAY')
 URU_ALL = URU_C + G_ORDER[:-2]
 COUNTER = conquest_order(G_KEEP, URU_ALL)
-TL2.take(17.0, 0.24, COUNTER[:-1], 'GUATEMALA')
-TL2.take(26.6, 0.1, COUNTER[-1:], 'GUATEMALA')
-LAST_URU = COUNTER[-1]
+TL2.take(14.0, 0.03, COUNTER, 'GUATEMALA')   # anexión INMEDIATA
+URU_OLD = (sum(SEEDS[i][0] for i in URU_ALL) / len(URU_ALL), sum(SEEDS[i][1] for i in URU_ALL) / len(URU_ALL))
 
 
 def u_draw(cr, t):
     uc, gc = center_of('URUGUAY'), center_of('GUATEMALA')
     mid = ((uc[0] + gc[0]) / 2, (uc[1] + gc[1]) / 2)
-    cam = cam_kf(t, [(0, (mid[0], mid[1], 1.7)), (8.0, (mid[0], mid[1], 1.8)), (15.0, (mid[0], mid[1], 2.0)),
-                     (17.0, (mid[0], mid[1], 1.75)), (21.0, (mid[0], mid[1], 1.8)), (31.5, (mid[0], mid[1], 1.9))],
-                 shake_amt=(10 if 15.4 < t < 17.0 else (5 if 17.0 < t < 21.0 else 0)))
+    cam = cam_kf(t, [(0, (mid[0], mid[1], 1.7)), (8.0, (mid[0], mid[1], 1.8)), (13.8, (mid[0], mid[1], 2.0)),
+                     (14.6, (mid[0], mid[1], 1.75)), (28.0, (mid[0], mid[1], 1.85))],
+                 shake_amt=(12 if 14.0 < t < 15.2 else 0))
     draw_world(cr, cam, owner=TL2.owner(t), flash=TL2.flash(t))
     TL2.popups(cr, cam, t)
-    # Uruguay
-    upos = TL2.center(t, 'URUGUAY')
-    if t >= 22.0:
-        upos = SEEDS[LAST_URU]
-    if upos and t < 27.0:
+    upos = TL2.center(t, 'URUGUAY') if t < 14.0 else (URU_OLD[0] - 70, URU_OLD[1] + 25)
+    if t < 24.0:
         ue = 'happy' if t < 5.0 else 'smug'
-        if 10.8 <= t < 12.4:
+        if 10.8 <= t < 14.0:
             ue = 'half'
-        if 15.4 <= t:
+        if 14.0 <= t:
             ue = 'wide'
-        if 25.2 <= t:
+        if 22.2 <= t:
             ue = 'half'
-        shrink = 1 - 0.4 * seg(t, 17.0, 21.0)
+        shrink = 1 - 0.4 * seg(t, 14.0, 15.0)
         ball_at(cr, cam, 'URUGUAY', upos, 40 * shrink, ue, (1.0, 0.3), 0.3, dy=bob(t, U_LINES, 'URUGUAY'),
-                alpha=1 - seg(t, 26.6, 27.0))
-    # Guatemala
+                alpha=1 - seg(t, 23.4, 24.0))
     gpos = TL2.center(t, 'GUATEMALA')
-    ge = 'wide' if t < 8.6 else 'half'
-    if 15.4 <= t:
-        ge = 'angry' if t < 26.6 else 'happy'
-    grow = 1 + 0.3 * seg(t, 17.0, 21.0)
+    ge = 'wide' if t < 8.6 else 'smug'
+    if 14.0 <= t:
+        ge = 'happy'
+    grow = 1 + 0.3 * seg(t, 14.0, 15.0)
     ball_at(cr, cam, 'GUATEMALA', gpos, 30 * grow, ge, (-1.0, -0.3), -0.3, dy=bob(t, U_LINES, 'GUATEMALA'))
     referee(cr, t, U_LINES)
-    winner_banner(cr, t, 27.2, 'GUATEMALA')
+    winner_banner(cr, t, 23.8, 'GUATEMALA')
     subtitle(cr, t, U_LINES)
     vignette(cr, 0.3)
     fade(cr, 1 - seg(t, 0, 0.4))
-    fade(cr, seg(t, 30.6, 31.5))
+    fade(cr, seg(t, 27.2, 28.0))
 
 
 def u_sound(au, t0):
@@ -216,19 +211,19 @@ def u_sound(au, t0):
     au.seq(t0 + 0.6, 150, mel, 'pluck', 0.08, until=t0 + 5.4)
     au.drums(t0 + 0.6, 150, 3, 'x.h.o.h.', 0.12, until=t0 + 5.4)
     for (te, i, who) in TL2.events:
-        au.pop(t0 + te, 0.14, 500 if who == 'URUGUAY' else 350)
+        if who == 'URUGUAY':
+            au.pop(t0 + te, 0.14, 500)
     au.blip(t0 + 10.8, 700, 0.12)
-    au.tension(t0 + 12.4, 3.0, 180, 0.1)
-    au.hit(t0 + 15.4, 0.55, 37)
-    au.rumble(t0 + 15.4, 1.6, 0.3, 0.1)
-    au.drums(t0 + 17.0, 160, 3, 'xxo.xxo.', 0.16, until=t0 + 21.6)
-    au.boing(t0 + 25.3, 0.12, 300, 180)
-    au.bell(t0 + 27.2, 1568, 0.15, 1.6)
+    au.tension(t0 + 12.4, 1.6, 180, 0.1)
+    au.hit(t0 + 14.0, 0.6, 37)
+    au.rumble(t0 + 14.0, 1.4, 0.3, 0.1)
+    au.boing(t0 + 22.3, 0.12, 300, 180)
+    au.bell(t0 + 23.8, 1568, 0.15, 1.6)
     for i, n in enumerate((72, 76, 79, 84)):
-        au.note(t0 + 27.2 + i * 0.12, n, 0.7, 'pluck', 0.14)
+        au.note(t0 + 23.8 + i * 0.12, n, 0.7, 'pluck', 0.14)
 
 
-SCENES.append(Scene('round2', 31.5, u_draw, u_sound, U_LINES))
+SCENES.append(Scene('round2', 28.0, u_draw, u_sound, U_LINES))
 
 
 def main():

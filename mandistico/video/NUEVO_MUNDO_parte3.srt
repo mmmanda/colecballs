@@ -43,26 +43,26 @@ URUGUAY: ¡Vamos, vamos, vamos!
 GUATEMALA: ¡Pará, pará!
 
 12
-00:00:50,600 --> 00:00:52,200
-URUGUAY: ¿Últimas palabras?
+00:00:50,600 --> 00:00:52,400
+GUATEMALA: Bueno… ¿Últimas palabras?
 
 13
-00:00:52,800 --> 00:00:53,800
-GUATEMALA: ¿Qué?
+00:00:52,800 --> 00:00:54,000
+URUGUAY: ¿Qué?
 
 14
-00:00:54,400 --> 00:00:56,400
-URUGUAY: Dije: ¿últimas palabras?
-
-15
-00:00:57,400 --> 00:00:58,800
+00:00:54,600 --> 00:00:55,800
 GUATEMALA: So…
 
+15
+00:00:58,400 --> 00:01:00,600
+URUGUAY: ¡¿Eh?! ¡Si iba ganando!
+
 16
-00:01:03,800 --> 00:01:06,600
-GUATEMALA: Te estiraste demasiado. Quedaste finito.
+00:01:01,200 --> 00:01:03,600
+GUATEMALA: Caíste en el «qué». Regla básica.
 
 17
-00:01:07,200 --> 00:01:08,400
+00:01:04,200 --> 00:01:05,400
 URUGUAY: …ups.
 
