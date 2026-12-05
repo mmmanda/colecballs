@@ -90,7 +90,7 @@ def round_card(cr, t, num, a, b, dur=4.0):
         kk = ease_out_back(seg(t, t0, t0 + 0.4))
         if kk > 0:
             cball(cr, x, H * 0.68, 110 * kk, FLAGS[name], 'angry', (face * 2, 0), face, shadow=False)
-            text(cr, name.title() if name != 'EE. UU.' else 'EE. UU.', x, H * 0.68 + 170, 56, WHITE, outline=INK,
+            text(cr, {'EE. UU.': 'EE. UU.', 'MM MANDA': 'MM Manda'}.get(name, name.title()), x, H * 0.68 + 170, 56, WHITE, outline=INK,
                  alpha=seg(t, t0, t0 + 0.3))
     if t > 2.2:
         text(cr, 'VS', W / 2, H * 0.68, 90, hexc('ffd23a'), outline=INK, alpha=seg(t, 2.2, 2.4))
