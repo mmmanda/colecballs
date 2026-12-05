@@ -314,7 +314,7 @@ def b_draw(cr, t):
     if t >= STRIP_T + 2.0:
         a = seg(t, STRIP_T + 2.0, STRIP_T + 2.3) * (1 - seg(t, 12.0, 12.4))
         text(cr, '¡MAR!', bx, by - br * 1.8, 80, hexc('ffd23a'), outline=INK, alpha=a)
-    subtitle(cr, t, B_LINES)
+    subtitle(cr, t, B_LINES, H * 0.86)
     vignette(cr, 0.3)
     fade(cr, 1 - seg(t, 0, 0.3), (1, 1, 1))
     fade(cr, seg(t, 12.2, 12.6), (1, 1, 1))
