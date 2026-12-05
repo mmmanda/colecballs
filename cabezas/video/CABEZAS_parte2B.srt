@@ -1,0 +1,40 @@
+1
+00:00:06,600 --> 00:00:09,400
+AZUL: ¡Es Negro! ¡Miren las letras raras de su traje!
+
+2
+00:00:10,000 --> 00:00:11,600
+NEGRO: …
+
+3
+00:00:31,600 --> 00:00:34,800
+AZUL: ¡NO! ¡NO! Esperá… tengo una idea.
+
+4
+00:00:35,400 --> 00:00:36,800
+ROSA: ¿De qué?
+
+5
+00:00:38,600 --> 00:00:40,600
+NARANJA: Ahora soy el anfitrión.
+
+6
+00:00:58,400 --> 00:01:02,800
+AZUL: ¿Qué hace ese en este lugar?… No importa. ¡Es el verdadero traidor!
+
+7
+00:01:09,400 --> 00:01:11,200
+AZUL: ¿Qué lugar es este?
+
+8
+00:01:17,600 --> 00:01:19,400
+AZUL: ¡¿ROJO?!…
+
+9
+00:01:21,000 --> 00:01:22,600
+AZUL: ¡¿Cambió de color?!
+
+10
+00:01:28,000 --> 00:01:30,800
+EXE: Matheo… no estamos solos.
+
