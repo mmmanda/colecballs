@@ -218,7 +218,7 @@ def draw_world(cr, cam, owner=None, appear=None, t=0.0, flash=None, colors=None,
             cr.translate(-cx, -cy)
         if glitch and rr.random() < glitch * 0.3:
             cr.translate(rr.uniform(-40, 40) * glitch, 0)
-            col = (rr.random(), rr.random(), rr.random())
+            col = (rr.random(), rr.random(), rr.random(), 1.0)
         poly(cr, CELLS[i])
         setc(cr, col)
         cr.fill_preserve()
