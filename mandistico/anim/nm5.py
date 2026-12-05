@@ -155,6 +155,182 @@ def sound(au, t0):
 SCENES.append(Scene('final', 45.0, draw, sound, L))
 
 
+
+# ====================================================================== EPÍLOGO (antes Parte 6)
+import ep1
+from engine import Cam
+
+
+def credits_draw(cr, t):
+    cr.set_source_rgb(0.02, 0.02, 0.04)
+    cr.paint()
+    rows = [('COUNTRYBALLS MANDÍSTICO', 64, hexc('00f0c0')), ('«El Nuevo Mundo»', 56, WHITE), ('', 20, WHITE),
+            ('Video original: 2022', 42, WHITE), ('Reimaginación y reanimación: Claude', 42, WHITE),
+            ('Personajes e idea original: Friveq', 42, WHITE)]
+    y = H * 0.18
+    for k, (s, sz, col) in enumerate(rows):
+        text(cr, s, W / 2, y, sz, col, outline=INK, alpha=seg(t, 0.3 + k * 0.3, 0.8 + k * 0.3))
+        y += sz * 1.7
+    k = ease_out_back(seg(t, 2.4, 2.9))
+    cr.save()
+    cr.translate(W / 2, H * 0.78)
+    cr.scale(k, k)
+    text(cr, 'Gracias por ver', 0, 0, 90, hexc('ffd23a'), outline=INK)
+    cr.restore()
+    for k2, n in enumerate(['MM MANDA', 'ARGENTINA', 'MÉXICO', 'GUATEMALA', 'ALEMANIA', 'CANADÁ', 'TIERRA']):
+        kk = ease_out_back(seg(t, 3.2 + k2 * 0.15, 3.6 + k2 * 0.15))
+        x = W / 2 + (k2 - 3) * 170
+        if n == 'TIERRA':
+            tierra(cr, x, H * 0.92, 50 * kk, 'happy')
+        else:
+            cball(cr, x, H * 0.92, 50 * kk, FLAGS[n], 'happy', shadow=False)
+    fade(cr, 1 - seg(t, 0, 0.5))
+    fade(cr, seg(t, 8.3, 9.0))
+
+
+def credits_sound(au, t0):
+    prog = [(60, 64, 67), (57, 60, 64), (53, 57, 60), (55, 59, 62)]
+    mel = []
+    for bar in range(4):
+        ch = prog[bar]
+        for i in range(4):
+            mel.append((bar * 4 + i, ch[i % 3] + 12, 0.9))
+    au.seq(t0 + 0.3, 110, mel, 'pluck', 0.1, until=t0 + 8.6)
+    au.bell(t0 + 2.4, 1318, 0.12, 1.4)
+
+
+SCENES.append(Scene('creditos', 9.0, credits_draw, credits_sound))
+
+
+def tease_draw(cr, t):
+    cr.set_source_rgb(0.0, 0.0, 0.0)
+    cr.paint()
+    text(cr, 'Pero esto aún no termina,', W / 2, H * 0.44, 70, WHITE, alpha=seg(t, 0.4, 1.0) * (1 - seg(t, 5.2, 5.8)))
+    text(cr, 'sino que…', W / 2, H * 0.56, 70, WHITE, alpha=seg(t, 2.0, 2.6) * (1 - seg(t, 5.2, 5.8)))
+
+
+SCENES.append(Scene('tease', 6.0, tease_draw, lambda au, t0: (au.note(t0 + 0.4, 45, 5.0, 'pad', 0.08),
+                                                          au.bell(t0 + 2.0, 659, 0.1, 2.0))))
+
+S_LINES = [
+    (2.4, 4.4, 'ARGENTINA', 'Uf… todo fue un sueño.'),
+    (7.4, 9.2, 'MM MANDA', '¿Qué? ¡Soy un nuevo país!'),
+    (9.4, 11.4, 'MM MANDA', 'Seré… ¡la República de MM Manda!'),
+    (11.6, 13.0, 'MM MANDA', '¡Iré por una bandera!'),
+    (16.0, 18.6, 'ARGENTINA', 'No, no. De vuelta no.'),
+]
+MX0, MY0 = ep1.MX, ep1.MY
+RM = ep1.R_M
+
+
+def dream_draw(cr, t):
+    cam = cam_kf(t, [(0, (MX0 - 60, MY0, 1.1)), (5.0, (MX0 - 60, MY0 - 30, 1.5)), (15.0, (MX0 - 60, MY0 - 30, 1.6)),
+                     (30.0, (MX0 - 60, MY0 - 30, 1.75))], shake_amt=(5 if 19.0 < t < 19.4 else 0))
+    born = 5.6 <= t < 19.4
+    glow = seg(t, 4.8, 5.6) * (1 - seg(t, 5.6, 6.2))
+    flash = {ep1.START: seg(t, 18.8, 19.3)} if 18.8 <= t < 19.4 else None
+    ep1.draw_map(cr, cam, set([ep1.START]) if born else set(), flash=flash, glow=(ep1.START, glow), t=t)
+    sx, sy = cam.to_screen(MX0, MY0 - RM)
+    r = RM * cam.z
+    # Argentina: dormida a la izquierda, después se asoma
+    ax0, ay = sx - r * 3.4, sy + r * 0.2
+    peek = ease(seg(t, 13.6, 15.6)) * (1 - ease(seg(t, 19.8, 21.0)))
+    ax = ax0 + peek * r * 1.6
+    ae = 'closed' if t < 2.0 else 'half'
+    al = (0.6, 0.0)
+    if 15.6 <= t < 19.0:
+        al = (0.0, 0.4)            # mira a cámara
+    if 19.0 <= t:
+        ae = 'smug'
+    ab = bob(t, S_LINES, 'ARGENTINA')
+    cball(cr, ax, ay + ab, r * 1.3, ep1.flag_arg, ae, al, 0.3 if peek < 0.5 else 0.0)
+    if t < 2.2:
+        ep1.zzz(cr, ax + r, ay - r * 1.3, t)
+    # MM Manda: se repite el EP 1
+    pk = ease_out_back(seg(t, 6.0, 6.5))
+    if pk > 0:
+        dy = 0.0
+        flag = ep1.flag_plain
+        if 13.0 <= t < 13.35:
+            dy = -lerp(0, 1400, ease(seg(t, 13.0, 13.35)))
+        elif 13.35 <= t < 22.0:
+            dy = -1400
+        elif 22.0 <= t < 22.3:
+            dy = -lerp(1400, 0, ease(seg(t, 22.0, 22.3)))
+            flag = M.flag_mmm2
+        elif t >= 22.3:
+            flag = M.flag_mmm2
+        me = 'normal'
+        if 7.4 <= t < 9.2:
+            me = 'wide'
+        elif 9.2 <= t < 11.6:
+            me = 'happy'
+        elif 11.6 <= t < 13.0:
+            me = 'angry'
+        elif 22.3 <= t < 23.0:
+            me = 'sparkle'
+        elif t >= 23.0:
+            me = 'wide'
+        look = (0.0, 0.6) if t >= 23.0 else (0.0, 0.0)
+        if dy > -1350:
+            cball(cr, sx, sy + dy + bob(t, S_LINES, 'MM MANDA'), r * pk, flag, me, look)
+    if t >= 23.2:
+        a = seg(t, 23.2, 23.5)
+        text(cr, '¿?', sx + r * 1.2, sy - r * 1.4, 120, hexc('ffd23a'), outline=INK, alpha=a)
+    # FIN
+    if t >= 26.0:
+        cr.set_source_rgba(0, 0, 0, 0.7 * seg(t, 26.0, 26.6))
+        cr.paint()
+        k = ease_out_back(seg(t, 26.4, 27.0))
+        cr.save()
+        cr.translate(W / 2, H * 0.45)
+        cr.scale(k, k)
+        text(cr, 'FIN', 0, 0, 200, WHITE, outline=INK)
+        cr.restore()
+        text(cr, 'de la saga «El Nuevo Mundo»', W / 2, H * 0.62, 54, WHITE, outline=INK,
+             alpha=seg(t, 27.0, 27.4) * (1 - seg(t, 29.6, 30.0)))
+    # post-crédito
+    if t >= 30.0:
+        cr.set_source_rgb(0, 0, 0)
+        cr.paint()
+        a = seg(t, 30.4, 31.0) * (1 - seg(t, 36.0, 36.6))
+        text(cr, 'Se vienen nuevos y renovados episodios de', W / 2, H * 0.42, 60, WHITE, alpha=a)
+        k = ease_out_back(seg(t, 31.6, 32.2))
+        cr.save()
+        cr.translate(W / 2, H * 0.56)
+        cr.scale(k, k)
+        text(cr, 'Countryballs Mandístico 2...', 0, 0, 90, hexc('00f0c0'), outline=INK, alpha=a)
+        cr.restore()
+        cball(cr, W / 2, H * 0.78, 70 * k, M.flag_mmm2, 'sparkle', alpha=a)
+    subtitle(cr, t, S_LINES)
+    vignette(cr, 0.35)
+    fade(cr, 1 - seg(t, 0, 0.6))
+    fade(cr, seg(t, 36.4, 37.0))
+
+
+def dream_sound(au, t0):
+    au.note(t0, 50, 2.4, 'pad', 0.06)
+    au.boing(t0 + 2.2, 0.1, 200, 300)
+    au.sparkle(t0 + 4.8, 1.0, 0.07, 3)
+    au.bell(t0 + 5.6, 988, 0.15, 1.0)
+    au.pop(t0 + 6.0, 0.35, 600)
+    au.blip(t0 + 7.4, 1200, 0.15)
+    au.boing(t0 + 13.0, 0.2, 300, 900)
+    au.tension(t0 + 13.6, 5.0, 150, 0.08)
+    au.hit(t0 + 19.2, 0.5, 40)
+    au.pop(t0 + 19.3, 0.3, 300)
+    au.boing(t0 + 22.0, 0.2, 900, 300)
+    au.bell(t0 + 22.3, 1318, 0.12, 0.8)
+    au.blip(t0 + 23.2, 500, 0.2)
+    au.hit(t0 + 26.4, 0.6, 36)
+    for i, n in enumerate((60, 64, 67, 72)):
+        au.note(t0 + 26.6 + i * 0.15, n, 1.2, 'pluck', 0.12)
+    au.boing(t0 + 31.6, 0.2, 200, 700)
+    au.bell(t0 + 31.8, 1568, 0.15, 1.6)
+
+
+SCENES.append(Scene('sueno', 37.0, dream_draw, dream_sound, S_LINES))
+
 def main():
     args = sys.argv[1:]
     if args and args[0] == 'preview':

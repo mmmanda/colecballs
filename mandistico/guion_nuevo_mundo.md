@@ -100,7 +100,7 @@ Mapa final: MM Manda se queda con toda la costa este (lo suyo + lo de México); 
   > **TIERRA:** …Técnicamente es trampa. Pero sin galera no hay reglas. ¡Gana MM Manda!
 - Plano del mapa final: costa este verde agua.
 
-## PARTE 6 · «Pero esto aún no termina…» (11:30–13:00)
+## PARTE 5 (cont.) · «Pero esto aún no termina…» (11:30–13:00)
 1. Créditos cortos. Cartel: «Gracias por ver».
 2. Cartel: «Pero esto aún no termina, sino que…»
 3. Mapa de siempre, Argentina dormida.
