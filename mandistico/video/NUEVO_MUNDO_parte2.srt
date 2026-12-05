@@ -1,0 +1,56 @@
+1
+00:00:03,200 --> 00:00:05,400
+ARGENTINA: ¿Eh? ¿Dónde quedó mi mar?
+
+2
+00:00:06,000 --> 00:00:07,600
+ARGENTINA: Ah… ahí está.
+
+3
+00:00:10,600 --> 00:00:12,800
+RUSIA: Sigo siendo grande. Bien.
+
+4
+00:00:15,600 --> 00:00:17,400
+ANDORRA: ¡Acá estoy!
+
+5
+00:00:18,000 --> 00:00:19,800
+ANDORRA: ¡ACÁ ABAJO!
+
+6
+00:00:23,000 --> 00:00:26,400
+MÉXICO: Bueno, ya que nadie quiere este territorio, lo agarraré.
+
+7
+00:00:30,000 --> 00:00:33,800
+MM MANDA: ¡HEY HEY HEY! ¿Qué hacés, México? ¿Por qué me robás territorio?
+
+8
+00:00:34,600 --> 00:00:36,800
+MÉXICO: Perdón, no sabía que existías.
+
+9
+00:00:38,000 --> 00:00:41,400
+MÉXICO: …Igual ya es mío. Si lo querés, ganámelo en el torneo.
+
+10
+00:00:42,600 --> 00:00:47,200
+MM MANDA: ¡Trato! Te reto… ¡y armá tu equipo, que yo armo el mío!
+
+11
+00:00:48,000 --> 00:00:49,600
+MÉXICO: Ja. Hecho.
+
+12
+00:00:52,200 --> 00:00:55,200
+TIERRA: Bueno… sin mi galera me tuve que hacer esta.
+
+13
+00:00:56,200 --> 00:00:58,800
+TIERRA: ¡Así queda el Torneo del Nuevo Mundo!
+
+14
+00:01:14,800 --> 00:01:17,800
+TIERRA: ¡Que empiece el Round 1!
+
