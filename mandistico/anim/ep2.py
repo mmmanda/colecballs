@@ -46,6 +46,9 @@ def flag_bolivia(cr, x, y, r):
     fill_stroke(cr, hexc('9a7b3a'), r * 0.03)
 
 
+ep1.SPEAKER_FLAGS.update({'CHILE': flag_chile, 'BOLIVIA': flag_bolivia})
+
+
 # ---------------------------------------------------------------- mapa
 def draw_map2(cr, cam, taken, strip=0.0, flash=None):
     """taken: celdas chilenas que ya son de MM Manda. strip: 0..1, la franja pasa a Bolivia."""
@@ -102,8 +105,8 @@ def draw_map2(cr, cam, taken, strip=0.0, flash=None):
 
 
 # posiciones (mundo)
-MM_W = P(-66.6, -24.6)
-CH_W = P(-70.9, -24.4)
+MM_W = P(-67.4, -24.6)
+CH_W = P(-70.0, -24.4)
 BO_W = P(-65.0, -17.6)
 R_MM, R_CH, R_BO = 60.0, 60.0, 75.0
 CAM0 = (P(-68.6, -23.0)[0], P(-68.6, -23.0)[1], 1.55)

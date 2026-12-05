@@ -376,6 +376,9 @@ def cball(cr, x, y, r, flag, eyes='normal', look=(0.0, 0.0), face=0.0, alpha=1.0
 
 
 # ---------------------------------------------------------------- textos
+SPEAKER_FLAGS = {}   # otros episodios agregan sus hablantes acá
+
+
 def subtitle(cr, t, lines, y=None):
     """Subtítulo estilo Shorts con la bolita de quien habla."""
     for (t0, t1, sp, txt) in lines:
@@ -400,7 +403,7 @@ def subtitle(cr, t, lines, y=None):
             cr.translate(W / 2, y0)
             cr.scale(pop, pop)
             cr.translate(-W / 2, -y0)
-            fl = flag_arg if sp == 'ARGENTINA' else (flag_mmm if sp == 'MM MANDA' else flag_plain)
+            fl = SPEAKER_FLAGS.get(sp) or (flag_arg if sp == 'ARGENTINA' else (flag_mmm if sp == 'MM MANDA' else flag_plain))
             cball(cr, W / 2, y0 - 95, 44, fl, 'normal', shadow=False, alpha=a)
             for k, row in enumerate(rows):
                 text(cr, row, W / 2, y0 + k * size * 1.15, size, WHITE, outline=INK, alpha=a)
