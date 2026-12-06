@@ -161,19 +161,27 @@ import ep1
 from engine import Cam
 
 
+CRED_B = os.environ.get('CRED_B') == '1'   # créditos de la versión en español (B)
+
+
 def credits_draw(cr, t):
     cr.set_source_rgb(0.02, 0.02, 0.04)
     cr.paint()
     rows = [('COUNTRYBALLS MANDÍSTICO', 64, hexc('00f0c0')), ('«El Nuevo Mundo»', 56, WHITE), ('', 20, WHITE),
             ('Video original: 2022', 42, WHITE), ('Reimaginación y reanimación: Claude', 42, WHITE),
             ('Personajes e idea original: Friveq', 42, WHITE)]
-    y = H * 0.18
+    if CRED_B:
+        rows.append(('Voces Loquendo: La Voz de Zueira', 42, WHITE))
+        rows.append(('', 10, WHITE))
+        rows.append(('Versión alternativa (cada país en su idioma):', 38, hexc('8fd8ff')))
+        rows.append(('youtu.be/F0MYDy2QAs8', 46, hexc('8fd8ff')))
+    y = H * (0.12 if CRED_B else 0.18)
     for k, (s, sz, col) in enumerate(rows):
         text(cr, s, W / 2, y, sz, col, outline=INK, alpha=seg(t, 0.3 + k * 0.3, 0.8 + k * 0.3))
         y += sz * 1.7
     k = ease_out_back(seg(t, 2.4, 2.9))
     cr.save()
-    cr.translate(W / 2, H * 0.78)
+    cr.translate(W / 2, H * (0.8 if CRED_B else 0.78))
     cr.scale(k, k)
     text(cr, 'Gracias por ver', 0, 0, 90, hexc('ffd23a'), outline=INK)
     cr.restore()
