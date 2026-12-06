@@ -326,6 +326,8 @@ def flag_uruguay(cr, x, y, r):
     fill_stroke(cr, hexc('fcd116'), r * 0.03, ink=hexc('7b5c00'))
 
 
+
+
 def flag_guatemala(cr, x, y, r):
     _bands(cr, x, y, r, ('4997d0', 'ffffff', '4997d0'), True)
     circle(cr, x, y, r * 0.2)
@@ -526,3 +528,5 @@ def speech_word(cr, x, y, s, t, t0, t1, size=60, color=WHITE):
     cr.scale(k, k)
     text(cr, s, 0, 0, size, color, outline=INK, alpha=a)
     cr.restore()
+
+ep1.FEMALE.update({flag_uruguay, flag_canada})   # personajes mujer

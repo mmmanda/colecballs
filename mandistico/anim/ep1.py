@@ -331,6 +331,9 @@ def _lid(cr, x, y, r, kind, face, flag, look=(0.0, 0.0)):
         cr.stroke()
 
 
+FEMALE = set()   # banderas de personajes mujer (delineado alado)
+
+
 def cball(cr, x, y, r, flag, eyes='normal', look=(0.0, 0.0), face=0.0, alpha=1.0, sx=1.0, sy=1.0, rot=0.0, shadow=True):
     if r <= 1 or alpha <= 0:
         return
@@ -362,6 +365,9 @@ def cball(cr, x, y, r, flag, eyes='normal', look=(0.0, 0.0), face=0.0, alpha=1.0
         _lid(cr, x, y, r, eyes, face, flag, look)
     else:
         cb_eyes(cr, x, y, r, eye_kind, look, face)
+    if flag in FEMALE:
+        from catye import cat_eye
+        cat_eye(cr, x, y, r, eyes, look, face)
     # brillo
     ellipse(cr, x - r * 0.42, y - r * 0.5, r * 0.3, r * 0.16)
     cr.set_source_rgba(1, 1, 1, 0.45)

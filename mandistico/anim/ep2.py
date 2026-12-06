@@ -46,6 +46,7 @@ def flag_bolivia(cr, x, y, r):
     fill_stroke(cr, hexc('9a7b3a'), r * 0.03)
 
 
+ep1.FEMALE.add(flag_chile)
 ep1.SPEAKER_FLAGS.update({'CHILE': flag_chile, 'BOLIVIA': flag_bolivia})
 
 
