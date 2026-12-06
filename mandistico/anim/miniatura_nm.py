@@ -38,6 +38,18 @@ text(cr, '?!', 300, 90, 110, hexc('ffd23a'), outline=INK)
 # título
 text(cr, 'COUNTRYBALLS MANDÍSTICO', W * 0.5, 70, 64, hexc('00f0c0'), outline=INK)
 text(cr, '¡ABRACADABRA!', W * 0.5, H - 110, 150, WHITE, outline=INK)
+ALT = len(sys.argv) > 1 and sys.argv[1] == 'A'
+if ALT:
+    from cab import rrect, fill_stroke
+    cr.save(); cr.translate(W - 340, 190); cr.rotate(0.12)
+    rrect(cr, -250, -55, 500, 110, 22); fill_stroke(cr, hexc('e8262f'), 7)
+    text(cr, 'VERSIÓN ALTERNATIVA', 0, 0, 44, WHITE, outline=INK)
+    cr.restore()
+    for (n, bx, by, word) in (('ALEMANIA', 110, 470, 'Nein!'), ('INGLATERRA', 110, 700, 'Oi!'), ('EE. UU.', 1810, 760, 'Yawn…')):
+        cball(cr, bx, by, 80, FLAGS[n], 'smug' if n != 'ALEMANIA' else 'angry', (0.5 if bx < W / 2 else -0.5, 0), 0)
+        tx = bx + (150 if bx < W / 2 else -150)
+        rrect(cr, tx - 95, by - 150, 190, 70, 30); fill_stroke(cr, WHITE, 5)
+        text(cr, word, tx, by - 115, 40, INK)
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'miniaturas')
 os.makedirs(out, exist_ok=True)
 small = cairo.ImageSurface(cairo.FORMAT_RGB24, 1280, 720)
@@ -46,4 +58,4 @@ c.scale(1280 / W, 720 / H)
 c.set_source_surface(s)
 c.get_source().set_filter(cairo.FILTER_BEST)
 c.paint()
-small.write_to_png(os.path.join(out, 'EL_NUEVO_MUNDO.png'))
+small.write_to_png(os.path.join(out, 'EL_NUEVO_MUNDO_A.png' if ALT else 'EL_NUEVO_MUNDO.png'))
