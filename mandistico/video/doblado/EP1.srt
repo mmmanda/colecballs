@@ -1,0 +1,28 @@
+1
+00:00:05,800 --> 00:00:07,800
+MM MANDA: ¿Qué? ¡Soy un nuevo país!
+
+2
+00:00:08,000 --> 00:00:10,200
+MM MANDA: Seré… ¡la República de MM Manda!
+
+3
+00:00:10,400 --> 00:00:11,800
+MM MANDA: ¡Iré por una bandera!
+
+4
+00:00:16,600 --> 00:00:18,800
+ARGENTINA: ¿Qué? ¿Y este quién es?
+
+5
+00:00:20,600 --> 00:00:22,800
+ARGENTINA: Che, pibe… ¿vos quién sos?
+
+6
+00:00:23,200 --> 00:00:26,325
+MM MANDA: ¡Un nuevo país! ¡La República de MM Manda!
+
+7
+00:00:26,475 --> 00:00:28,675
+ARGENTINA: Bueno… agarrá territorio.
+

@@ -1,0 +1,36 @@
+1
+00:00:03,000 --> 00:00:04,600
+MATHEO: ¡Por fin en casa!
+
+2
+00:00:07,400 --> 00:00:10,000
+MATHEO: ¡MAMÁ! ¡SIGO SIENDO UNA CABEZA!
+
+3
+00:00:12,400 --> 00:00:14,600
+MATHEO: Bueno… al menos no me vio nadie.
+
+4
+00:00:16,200 --> 00:00:17,800
+AGENTE: ¡Ven aquí, criatura!
+
+5
+00:00:46,800 --> 00:00:49,400
+MATHEO: Gra… ¿Gracias? ¿Quién está ahí?
+
+6
+00:00:51,200 --> 00:00:54,200
+EXE: No me agradezcas. Te necesito entero… por ahora.
+
+7
+00:00:54,600 --> 00:00:57,600
+EXE: (quejido largo de esfuerzo)
+
+8
+00:01:19,000 --> 00:01:20,400
+AGENTE: ¿Y esto?…
+
+9
+00:01:21,400 --> 00:01:23,200
+AGENTE: Bueno. Voy a entrar.
+

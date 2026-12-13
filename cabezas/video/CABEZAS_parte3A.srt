@@ -1,0 +1,40 @@
+1
+00:00:07,600 --> 00:00:10,000
+AGENTE: Tengo que encontrar a la criatura.
+
+2
+00:00:27,000 --> 00:00:30,600
+AGENTE: Vos. ¿Viste a una criatura blanca? Así de grande.
+
+3
+00:00:31,400 --> 00:00:32,800
+ALIEN: No sé…
+
+4
+00:00:34,600 --> 00:00:36,400
+ALIEN: Esperá… ¡VOS!
+
+5
+00:00:39,800 --> 00:00:43,600
+TOMI (off): Desde que Matheo desapareció, me quedé con su celu.
+
+6
+00:00:46,600 --> 00:00:50,400
+TOMI (off): Vos me llevaste como testigo. Me metiste en una cápsula.
+
+7
+00:00:54,000 --> 00:00:57,400
+TOMI (off): Cuando la base tembló, la cápsula se cayó y se rompió.
+
+8
+00:01:00,600 --> 00:01:04,000
+TOMI (off): Ese líquido me hizo crecer antenas.
+
+9
+00:01:05,600 --> 00:01:08,800
+TOMI (off): La puerta estaba abierta… y crucé.
+
+10
+00:01:12,200 --> 00:01:14,600
+TOMI: ¡Por tu culpa soy ESTO!
+

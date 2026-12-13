@@ -1,0 +1,60 @@
+1
+00:00:05,000 --> 00:00:07,400
+MATHEO: ¿Dónde… estoy?
+
+2
+00:00:09,600 --> 00:00:12,000
+RAMIRO: ¡Por la izquierda, señor! Calle 62…
+
+3
+00:00:12,800 --> 00:00:13,800
+RAMIRO: ¿Eh?… ¡¿Qué es eso?!
+
+4
+00:00:16,100 --> 00:00:17,400
+OR: ¡AAAY!
+
+5
+00:00:22,200 --> 00:00:24,600
+EXE: Ya no soy un pedazo de nadie…
+
+6
+00:00:25,000 --> 00:00:27,200
+EXE: ¡ES MOMENTO… DEL EXE!
+
+7
+00:00:32,000 --> 00:00:34,400
+RAMIRO: ¿Matheo? ¿Sos vos? ¿Qué es esto?
+
+8
+00:00:34,800 --> 00:00:38,400
+MATHEO: ¡¿Ramiro?! No sé… Hay puertas por todos lados. Y detrás mío, más.
+
+9
+00:00:38,800 --> 00:00:41,600
+RAMIRO: Yo volvía a casa en el taxi y… ¡pum! Aparecí acá.
+
+10
+00:00:42,000 --> 00:00:44,800
+MATHEO: Bueno, lo único que importa: ¿por cuál entraste vos? ¿Cuál es la tuya?
+
+11
+00:00:45,200 --> 00:00:46,000
+RAMIRO: Esta.
+
+12
+00:00:47,800 --> 00:00:49,400
+MATHEO: ¡62 P20! ¡Es nuestro edificio!
+
+13
+00:00:49,800 --> 00:00:51,400
+MATHEO: ¡Abu, aguantá! ¡Voy a buscar ayuda!
+
+14
+00:00:52,800 --> 00:00:53,500
+EXE: ¡Por fin!
+
+15
+00:00:54,600 --> 00:00:56,800
+RAMIRO: ¡Eh! ¡ESPÉRENME!
+
