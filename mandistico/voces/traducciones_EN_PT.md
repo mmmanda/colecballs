@@ -33,7 +33,7 @@ Las unificaciones siguen igual: MMM7 = MMM5, ING4 = ING1, MMM15 (baile) no lleva
 ## ARGENTINA
 | Código | Español | Inglés | Portugués |
 |---|---|---|---|
-| ARG1 | ¿Qué? ¿Y este quién es? | What? Who's this guy? | Quê? E esse aí, quem é? |
+| ARG1 | ¿Qué? ¿Y este quién es? | What? Who is this? | Quê? E esse aí, quem é? |
 | ARG2 | Che, pibe… ¿vos quién sos? | Hey, kid… who are you? | Ô, moleque… quem é você? |
 | ARG3 | Bueno… agarrá territorio. | Fine… take some land. | Tá bom… pega um território. |
 | ARG4 | ¿Eh? ¿Dónde quedó mi mar? | Huh? Where did my sea go? | Hã? Cadê o meu mar? |
@@ -129,7 +129,7 @@ Las unificaciones siguen igual: MMM7 = MMM5, ING4 = ING1, MMM15 (baile) no lleva
 |---|---|---|---|
 | COL1 | ¡Ese río es mío! | That river is mine! | Esse rio é meu! |
 | COL2 | ¡Ataco por todos lados a la vez! | I'm attacking from everywhere at once! | Vou atacar por todos os lados ao mesmo tempo! |
-| COL3 | ¡Eso no vale, tiene pizarra! | No fair, she's got a whiteboard! | Não vale, ela tem lousa! |
+| COL3 | ¡Eso no vale, tiene pizarra! | No fair, he's got a whiteboard! | Não vale, ela tem lousa! |
 
 ## ALEMANIA
 | Código | Español | Inglés | Portugués |

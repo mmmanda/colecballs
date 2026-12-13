@@ -11,7 +11,11 @@ _cache = {}
 
 
 def clip(code, ver, SR):
-    for name in ([code + 'A', code + 'B', code] if ver == 'A' else [code + 'B', code, code + 'A']):
+    if ver in ('EN', 'PT'):
+        order = [code + '_' + ver, code + 'A', code + 'B', code]   # anglos: su audio original
+    else:
+        order = [code + 'A', code + 'B', code] if ver == 'A' else [code + 'B', code, code + 'A']
+    for name in order:
         p = os.path.join(VOC, name + '.mp3')
         if os.path.exists(p):
             break
@@ -26,6 +30,15 @@ def clip(code, ver, SR):
         a = a / max(1e-6, np.abs(a).max()) * 0.9
         _cache[p] = a
     return _cache[p]
+
+
+def fit(a, lim, SR):
+    """Acelera la voz (sin cambiar el tono) para que dure `lim` segundos."""
+    tempo = len(a) / SR / lim
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f64le', '-ar', str(SR), '-ac', '1', '-i', '-',
+                          '-af', f'atempo={tempo:.4f}', '-f', 'f64le', '-'], input=a.astype(np.float64).tobytes(),
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float64)
 
 
 class Warp:
@@ -62,7 +75,7 @@ class WarpAu:
         return g
 
 
-def dub(scenes, ver, engine):
+def dub(scenes, ver, engine, voice=None):
     SR = engine.SR
     out = []
     for sc in scenes:
@@ -84,7 +97,7 @@ def dub(scenes, ver, engine):
             knots.append((t0, t0 + extra))
             extra += stretch
             knots.append((t0 + win, t0 + win + extra))
-            voc.append((t0, a, sp))
+            voc.append((t0, a if not voice else clip(code, voice, SR), sp))
         knots.append((sc.dur, sc.dur + extra))
         w = Warp(knots)
         newdur = sc.dur + extra
@@ -98,8 +111,13 @@ def dub(scenes, ver, engine):
                 sc.sound(WarpAu(sub, w), 0.0)
             duck = np.ones(sub.n)
             V = np.zeros(sub.n)
-            for (vt, a, sp) in voc:
+            for k2, (vt, a, sp) in enumerate(voc):
                 i = int(w.fwd(vt) * SR)
+                if voice:
+                    lim = (w.fwd(voc[k2 + 1][0]) if k2 + 1 < len(voc) else newdur) - w.fwd(vt) - 0.08
+                    if len(a) / SR > lim > 0.2:
+                        a = np.interp(np.linspace(0, len(a) - 1, int(lim * SR)), np.arange(len(a)), a) \
+                            if len(a) / SR / lim > 1.6 else fit(a, lim, SR)
                 m = min(len(a), sub.n - i)
                 if m <= 0:
                     continue
@@ -123,6 +141,17 @@ def main():
     mod, ver, outp = sys.argv[1], sys.argv[2], sys.argv[3]
     m = importlib.import_module(mod)
     import engine
+    if ver in ('EN', 'PT'):   # solo pista de audio, con los tiempos de la versión B
+        scenes = dub(m.SCENES, 'B', engine, voice=ver)
+        total = sum(s.dur for s in scenes)
+        au = engine.Audio(total)
+        acc = 0.0
+        for s in scenes:
+            s.sound(au, acc)
+            acc += s.dur
+        au.write(outp, total)
+        print('listo', outp, round(total, 2))
+        return
     scenes = dub(m.SCENES, ver, engine)
     if len(sys.argv) > 4 and sys.argv[4] == 'info':
         for a, b in zip(m.SCENES, scenes):
