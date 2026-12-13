@@ -8,6 +8,7 @@ from nm4 import FINAL_OWNER
 from cab import hexc, text, INK, WHITE
 from engine import Cam
 
+LANG = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('EN', 'PT') else None
 s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
 cr = cairo.Context(s)
 draw_world(cr, Cam(200.0, 60.0, 0.5), owner=FINAL_OWNER)
@@ -37,8 +38,11 @@ tierra(cr, 150, 170, 110, 'wide', (1.0, 0.4), hat=False)
 text(cr, '?!', 300, 90, 110, hexc('ffd23a'), outline=INK)
 # título
 text(cr, 'COUNTRYBALLS MANDÍSTICO', W * 0.5, 70, 64, hexc('00f0c0'), outline=INK)
-text(cr, '¡ABRACADABRA!', W * 0.5, H - 110, 150, WHITE, outline=INK)
+text(cr, 'ABRACADABRA!' if LANG else '¡ABRACADABRA!', W * 0.5, H - 110, 150, WHITE, outline=INK)
+if LANG:
+    text(cr, {'EN': 'THE NEW WORLD', 'PT': 'O NOVO MUNDO'}[LANG], W * 0.5, 150, 56, hexc('ffd23a'), outline=INK)
 ALT = len(sys.argv) > 1 and sys.argv[1] == 'A'
+LANG = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('EN', 'PT') else None
 if ALT:
     from cab import rrect, fill_stroke
     cr.save(); cr.translate(W - 340, 190); cr.rotate(0.12)
@@ -58,4 +62,4 @@ c.scale(1280 / W, 720 / H)
 c.set_source_surface(s)
 c.get_source().set_filter(cairo.FILTER_BEST)
 c.paint()
-small.write_to_png(os.path.join(out, 'EL_NUEVO_MUNDO_A.png' if ALT else 'EL_NUEVO_MUNDO.png'))
+small.write_to_png(os.path.join(out, 'EL_NUEVO_MUNDO_A.png' if ALT else (f'EL_NUEVO_MUNDO_{LANG}.png' if LANG else 'EL_NUEVO_MUNDO.png')))
